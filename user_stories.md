@@ -6,6 +6,8 @@ __As a__...
 __I want__...
 __So that__...
 
+See - [Actors](./actors#actors) for a list of actors used in this document
+
 ### Scenarios
 
 __As a__ modeller 
@@ -34,6 +36,11 @@ __As a__ modeller
 __I want__ to save my model configuration to the database
 __So that__ I can retrieve it in the future
 
+__As an__ analyst
+__I want__ to identify the versions of models used to generate results
+__So that__ I can match changes in model code to changes in model results
+
+
 ### Provenance
 
 __As an__ analyst
@@ -44,17 +51,30 @@ __So that__ I can understand why and how model results differ
 
 __As a__ modeller
 __I want__ to configure my simulation model once
-__So that__ I can use it in multiple different SoSModels
+__So that__ I can use it in multiple different SosModels
 
 __As a__ modeller
 __I want__ to configure system-of-system models once
-__So that__ I can reuse my sosmodels in multiple model runs
+__So that__ I can reuse my SosModels in multiple model runs
 
 __As a__ modeller
-__I want__ the system to tell me if the models require data which is not yet configured
-__So that__ it is easier to provide a sosmodel with the correct data
+__I want__ the system to tell me if the models require input parameter data which is not yet provided
+__So that__ it is easier to provide a SosModel with the correct data
 
-###
-__As a__...
-__I want__...
-__So that__...
+### Decisions
+
+__As a__ modeller
+__I want__ to define a pre-specified planning pipeline
+__So that__ I can run a SosModel to see what happens
+
+__As a__ modeller
+__I want__ to define a set of planning rules
+__So that__ I can run a SosModel to see what happens
+
+__As a__ modeller
+__I want__ to define an objective function and planning constraints
+__So that__ I can run a SosModel to see what happens
+
+__As a__ developer
+__I want__ to view a log of optimisation interations
+__So that__ I can debug my optimisation algorithm

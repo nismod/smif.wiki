@@ -1,30 +1,14 @@
 # Use Cases
 
+See - [Actors](./actors#actors) for a list of actors
+
 ## Contents
 
-- [Actors](./use_cases#actors)
 - [Configuring Models](./use_cases#configuring-models)
 - [Configure a Model Run](./use_cases#configure-a-model-run)
 - [Run a Model Run](./use_cases#run-a-model-run)
 - [Analyse Results](./use_cases#analyse-model-results)
 - [Decisions](./use_cases#decisions)
-
-## Actors
-
-Note that actors are different from users. As smif is research software,
-the primary users are 'researchers', but the roles in relation to smif
-that researchers play can be rather different, hence why there is no
-generic 'researcher' actor
-
-### Primary Actors
-- Modeller - an infrastructure simulation model developer 
-             with high technical skills
-- Analyst - an expert user of the model results
-- Public - a member of the public
-- Database administrator - the administrator of the modelling database
-
-### Secondary Actors
-- Database - stores configuration data, parameter data, scenarios etc.
 
 ## Configuring Models
 

@@ -1,5 +1,7 @@
 [Home](./Home)
 
+- [Actors](./actors#actors)
+
 ***
 
 - [Use Cases](./use_cases)
