@@ -20,7 +20,7 @@ __As a__ modeller
 __I want__ to import scenario data
 __So that__ I can run my model under new assumptions
 
-__As a__ developer
+__As a__ modeller
 __I want__ to import scenario data
 __So that__ I can run my model in isolation from other models
 
