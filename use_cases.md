@@ -10,7 +10,7 @@ Models have input and output parameters,
 each of which have spatial and temporal resolutions definitions stored in the 
 interval and region registers.
 #### Scenario:
-1. Research navigates to model configuration interface page
+1. Researcher navigates to model configuration interface page
 2. As no models have been defined yet, empty state screen displays instructions
 on how to add a new model
 3. Researcher presses the "+" button to add a new model configuration
@@ -54,9 +54,12 @@ for which the model will run
 
 #### Extension: Configure a new model run from an existing model run
 1. Researcher navigates to the model run screen
-2. Researcher creates a new model run configuration, checking a tick box indicating that she wishes to copy an existing configuration
-3. Interface notifies research to choose an existing configuration
-4. Researcher selects from a list of model run configurations, with a helpful preview of the model run contents displayed in a sidebar when a model run is selected
+2. Researcher creates a new model run configuration, checking a tick box 
+   indicating that she wishes to copy an existing configuration
+3. Interface notifies researcher to choose an existing configuration
+4. Researcher selects from a list of model run configurations, 
+   with a helpful preview of the model run contents displayed in a sidebar 
+   when a model run is selected
 5. Researcher confirms selection with a button click
 6. New model run is created
 7. Interface notifies researcher to enter a unique name for the model run
@@ -74,8 +77,8 @@ for which the model will run
 4. Pop-up notifies researcher that model run has been submitted
 5. A results placeholder which links to the model run is added to results 
    interface
-6. When the model run is complete, researcher receives notification that results
-   are ready
+6. When the model run is complete, researcher receives notification that 
+   results are ready
 
 
 ## Decisions
@@ -86,15 +89,16 @@ for which the model will run
 1. Researcher navigates to planning interface
 2. Researcher creates a new empty pre-specified planning strategy and enters 
    a unique name and description
-3. Researcher selects each of the sectors in turn, and drags an intervention from
-   the list populated by the sector models into a timeline and onto an available location
-4. Once the researcher is happy with the configuration of the pre-specified planning
-   strategy over time and space, she saves the planning strategy
+3. Researcher selects each of the sectors in turn, and drags an intervention 
+   from the list populated by the sector models into a timeline and onto an 
+   available location
+4. Once the researcher is happy with the configuration of the pre-specified 
+   planning strategy over time and space, she saves the planning strategy
 
 #### Extension: No interventions are defined
 1. {as above}
-2. Interface doesn't let researcher create a new planning strategy and displays a 
-   warning message saying that no interventions have been defined.
+2. Interface doesn't let researcher create a new planning strategy and displays 
+   a warning message saying that no interventions have been defined.
 
 #### Title: Pre-specified planning
 #### Actor: Decision Manager
@@ -140,10 +144,10 @@ and operational_life; other attributes and a location, but no build date.
 2. Researcher selects sector model for which she wishes to specify interventions
 3. Empty state shows that no interventions have been defined yet
 4. Researcher clicks "Add New Intervention" button and a form is displayed with 
-required intervention attributes, and a list of commonly used intervention attributes
-ordered by 'popularity'
+   required intervention attributes, and a list of commonly used intervention 
+   attributes ordered by 'popularity'
 5. New attributes can be added to the form, or one of the suggested attributes
-chosen.
+   chosen.
 6. After making changes, Researcher clicks 'save' and the intervention is added 
 to the intervention list
 
@@ -153,20 +157,22 @@ to the intervention list
 1. Researcher navigates to the intervention manager screen
 2. Researcher selects sector model for which she wishes to specify interventions
 3. List of existing interventions is displayed
-4. Researcher selects the intervention for which she wishes to edit the attributes
+4. Researcher selects the intervention for which she wishes to edit the 
+   attributes
 5. Intervention form is displayed with save, cancel buttons
-6. After editing, saving or cancelling, any changes are reflected in intervention
-list
+6. After editing, saving or cancelling, any changes are reflected in 
+   intervention list
 
 #### Title: Add an intervention to a sector model with existing interventions
 #### Actor: Researcher
 #### Scenario:
 1. Researcher navigates to the intervention manager screen
-2. Researcher selects sector model for which she wishes to specify interventions
+2. Researcher selects sector model for which she wishes to specify 
+   interventions
 3. List of existing interventions is displayed
 4. Researcher clicks "Add New Intervention" button and a form is displayed with 
-required intervention attributes, and a list of commonly used intervention attributes
-ordered by 'popularity'
+   required intervention attributes, and a list of commonly used intervention 
+   attributes ordered by 'popularity'
 
 #### Title: Use rules to batch add interventions
 #### Actor: Researcher
