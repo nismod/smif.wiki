@@ -1,7 +1,30 @@
+# Use Cases
+
+## Contents
+
+- [Configuring Models](./use_cases#configuring-models)
+- [Configure a Model Run](./use_cases#configure-a-model-run)
+- [Run a Model Run](./use_cases#run-a-model-run)
+- [Analyse Results](./use_cases#analyse-model-results)
+- [Decisions](./use_cases#decisions)
+
+## Actors
+
+- Modeller - an infrastructure simulation model developer 
+             with high technical skills
+- Analyst - an expert user of the model results
+- Public - a member of the public
+
 ## Configuring Models
 
+### Open Questions
+
+- How do we manage simulation model versions from the interface?
+
+### Use Cases
+
 #### Title: Configure an infrastructure simulation model
-#### Actor: Researcher
+#### Actor: Modeller
 #### Description:
 Each of the infrastructure simulation models needs to be configured so that it
 can be run by *smif*. Models are wrapped using the SectorModel class which
@@ -23,7 +46,7 @@ and the model configuration directory.
 ## Configure a Model Run
 
 #### Title: Configure a model run from scratch with pre-configured models
-#### Actor: Researcher
+#### Actor: Modeller
 #### Description:
 The model run configuration is where all meta data associated with selecting
 scenarios, timesteps over which the models run, narratives, 
@@ -68,7 +91,7 @@ for which the model will run
 ## Run a Model Run
 
 #### Title: Run a multi-model simulation model run
-#### Actor: Researcher
+#### Actor: Modeller
 #### Scenario:
 1. Researcher selects a model run configuration, a sidebar shows a visual 
    pre-view of the configuration
@@ -80,11 +103,40 @@ for which the model will run
 6. When the model run is complete, researcher receives notification that 
    results are ready
 
+## Analyse Model Results
+
+#### Title: Check the value of a results parameter for a recent model run
+#### Actor: Modeller
+#### Scenario:
+1. Researcher navigates to results viewer iterface
+2. Researcher clicks view results by parameter type and selects parameter from
+drop down menu
+3. Researcher selects filter for 'recent runs'
+4. Interface displays value for previous 5 model runs
+
+#### Title: Compare the result of two model runs
+#### Actor: Analyst
+#### Scenario:
+1. Analyst
+
+#### Title: View results for a recent model run
+#### Actor: Modeller
+#### Precondition: 
+Researcher is on the model run page and a successfully completed model run 
+exists in the model run list
+#### Scenario:
+1. Researcher navigates to the successfully completed model run in the list
+2. Researcher clicks the model run in the list, highlighting the run
+3. Some meta data pops up in the sidebar displaying e.g. run time, model config
+4. Researcher clicks the activated "View Results for Model Run" button
+5. Results overview dashboard for model run is displayed
+
+
 
 ## Decisions
 
-#### Title: Researcher wishes to define a pre-specified planning strategy
-#### Actor: Researcher
+#### Title: Define a pre-specified planning strategy
+#### Actor: Modeller
 #### Scenario:
 1. Researcher navigates to planning interface
 2. Researcher creates a new empty pre-specified planning strategy and enters 
@@ -106,7 +158,7 @@ for which the model will run
 1.
 
 #### Title: Rule-based approach is selected, but no rules are defined
-#### Actor: Decision Layer
+#### Actor: Decision Manager
 #### Scenario:
 1. 
 
@@ -117,7 +169,7 @@ required attributes, including `capital cost`, `economic_lifetime`, `capacity`
 and `operational_life`; other attributes and `location`, but no build date.
 
 #### Title: Import interventions to a sector model from a yaml file
-#### Actor: Researcher
+#### Actor: Modeller
 #### Scenario:
 1. Researcher navigates to the intervention manager screen
 2. Researcher selects sector model for which she wishes to specify interventions
@@ -134,7 +186,7 @@ select a file, (dialogue filters to *.yaml, *.yml files).
 
 
 #### Title: Add an intervention to a sector model with no interventions
-#### Actor: Researcher
+#### Actor: Modeller
 #### Description:
 An Intervention is a possible investment which has a name, a number of 
 required attributes, including capital cost, economic_lifetime, capacity 
@@ -152,7 +204,7 @@ and operational_life; other attributes and a location, but no build date.
 to the intervention list
 
 #### Title: Edit an existing intervention for a sector model
-#### Actor: Researcher
+#### Actor: Modeller
 #### Scenario:
 1. Researcher navigates to the intervention manager screen
 2. Researcher selects sector model for which she wishes to specify interventions
@@ -164,7 +216,7 @@ to the intervention list
    intervention list
 
 #### Title: Add an intervention to a sector model with existing interventions
-#### Actor: Researcher
+#### Actor: Modeller
 #### Scenario:
 1. Researcher navigates to the intervention manager screen
 2. Researcher selects sector model for which she wishes to specify 
@@ -175,7 +227,7 @@ to the intervention list
    attributes ordered by 'popularity'
 
 #### Title: Use rules to batch add interventions
-#### Actor: Researcher
+#### Actor: Modeller
 #### Scenario:
 1. 
 
