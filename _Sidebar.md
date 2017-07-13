@@ -2,5 +2,5 @@
 
 ***
 
-[Use Cases](./use_cases)
-[User Stories](./user_stories)
+- [Use Cases](./use_cases)
+- [User Stories](./user_stories)
