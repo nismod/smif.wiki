@@ -1,0 +1,60 @@
+# User stories
+
+Focus on the intent. Express one need.
+
+__As a__...
+__I want__...
+__So that__...
+
+### Scenarios
+
+__As a__ modeller 
+__I want__ to select a different scenario
+__So that__ I can see how my model performs
+
+__As an__ analyst
+__I want__ to view scenario data
+__So that__ I can assess the input assumptions
+
+__As a__ modeller
+__I want__ to import scenario data
+__So that__ I can run my model under new assumptions
+
+__As a__ developer
+__I want__ to import scenario data
+__So that__ I can run my model in isolation from other models
+
+### Database
+
+__As a__ database administrator
+__I want__ to define user groups
+__So that__ I can prevent unauthorised access to security sensitive spatial data
+
+__As a__ modeller
+__I want__ to save my model configuration to the database
+__So that__ I can retrieve it in the future
+
+### Provenance
+
+__As an__ analyst
+__I want__ to compare model inputs and results between model runs
+__So that__ I can understand why and how model results differ
+
+### Configuration
+
+__As a__ modeller
+__I want__ to configure my simulation model once
+__So that__ I can use it in multiple different SoSModels
+
+__As a__ modeller
+__I want__ to configure system-of-system models once
+__So that__ I can reuse my sosmodels in multiple model runs
+
+__As a__ modeller
+__I want__ the system to tell me if the models require data which is not yet configured
+__So that__ it is easier to provide a sosmodel with the correct data
+
+###
+__As a__...
+__I want__...
+__So that__...

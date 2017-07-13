@@ -24,7 +24,7 @@
 
 ### Use Cases
 
-#### Title: Configure an infrastructure simulation model
+#### Title: Configure a single infrastructure simulation model
 #### Actor: Modeller
 #### Description:
 Each of the infrastructure simulation models needs to be configured so that it
@@ -61,34 +61,32 @@ added model configuration
 
 ## Configure a Model Run
 
-#### Title: Configure a model run from scratch with pre-configured models
+#### Title: Configure a model run from scratch with a pre-configured SoSModel
 #### Actor: Modeller
 #### Description:
 The model run configuration is where all meta data associated with selecting
-scenarios, timesteps over which the models run, narratives, 
-defining models and linking inputs and outputs are stored.
+scenarios, timesteps, narratives, and system-of-system models are stored.
 #### Scenario:
 1. Actor navigates to the model run screen
 2. Actor creates a new model run configuration
 3. Interface notifies Actor to enter a unique name for the model run
 4. First, Actor chooses from a list of time steps which define the years
 for which the model will run
-4. Actor chooses to add a sector model 'module' to the configuration,
- selecting the model name e.g. `energy_supply` from a list of pre-configured
- sector models
- 5. As the model has been pre-configured, all meta-data regarding model inputs
- and outputs already exists.
+4. Actor chooses to add an existing SoSModel configuration,
+ selecting the model name e.g. `energy_and_water` from a list of pre-configured SoSModels
+ 5. As the SoSModel has been pre-configured, all meta-data regarding model inputs and outputs already exists for each of the sector models
  6. For all pre-defined inputs which do not match to a data source (either an
  external data source or another model output), a visual warning is raised
  5. Actor chooses to add scenario data for the input parameter
- `electricity_demand`. Actor clicks the electricity_demand input logo,
+ `electricity_demand`. Actor clicks the `electricity_demand` input logo,
  and a dialogue pops up displaying the choices to link to model output, or to
- external data source. Actor chooses external data source.
- 6. External data source dialogue enables Actor to select the file or 
+ external data source. 
+ 6. Actor chooses external data source.
+ 7. External data source dialogue enables Actor to select the file or 
  database table, and the relevant spatial and temporal resolution.
- 7. If the spatial and temporal resolution definitions do not yet exist, 
+ 8. If the spatial and temporal resolution definitions do not yet exist, 
  these are requested or imported into the model configuration.
- 8. Now that the configuration is complete, the Actor clicks the 'Save'
+ 9. Now that the configuration is complete, the Actor clicks the 'Save'
  button and the model run configuration is added to the Model Run list.
 
 #### Extension: Configure a new model run from an existing model run
@@ -265,15 +263,7 @@ to the intervention list
 #### Scenario:
 1. 
 
-# Use stories
 
-Focus on the intent. Express one need.
-
-__As a__...
-
-__I want__...
-
-__So that__...
 
 # Notes
 
