@@ -1,9 +1,33 @@
+## Configuring Models
+
+#### Title: Configure an infrastructure simulation model
+#### Actor: Researcher
+#### Description:
+Each of the infrastructure simulation models needs to be configured so that it
+can be run by *smif*. Models are wrapped using the SectorModel class which
+exposes initialise and simulate methods. 
+Models have input and output parameters, 
+each of which have spatial and temporal resolutions definitions stored in the 
+interval and region registers.
+#### Scenario:
+1. Research navigates to model configuration interface page
+2. As no models have been defined yet, empty state screen displays instructions
+on how to add a new model
+3. Researcher presses the "+" button to add a new model configuration
+4. "Add model" form is displayed with entries for model name, 
+e.g. `energy_supply` the path to the model wrapper 
+e.g. `/models/energy_supply/run.py`, 
+chooses from the classname e.g. `EnergySupplyWrapper`,
+and the model configuration directory.
+
+## Configure a Model Run
+
 #### Title: Configure a model run from scratch with pre-configured models
 #### Actor: Researcher
 #### Description:
 The model run configuration is where all meta data associated with selecting
-scenarios, narratives, defining models and linking inputs and outputs are 
-stored.
+scenarios, timesteps over which the models run, narratives, 
+defining models and linking inputs and outputs are stored.
 #### Scenario:
 1. Researcher navigates to the model run screen
 2. Researcher creates a new model run configuration
@@ -11,8 +35,8 @@ stored.
 4. First, researcher chooses from a list of time steps which define the years
 for which the model will run
 4. Researcher chooses to add a sector model 'module' to the configuration,
- entering the model name e.g. `energy_supply`, the path to the model wrapper 
- e.g. `/models/energy_supply/run.py`, chooses from the classname e.g. `EnergySupplyWrapper`, and the model configuration directory.
+ selecting the model name e.g. `energy_supply` from a list of pre-configured
+ sector models
  5. As the model has been pre-configured, all meta-data regarding model inputs
  and outputs already exists.
  6. For all pre-defined inputs which do not match to a data source (either an
@@ -38,37 +62,30 @@ for which the model will run
 7. Interface notifies researcher to enter a unique name for the model run
 8. Research is able to edit the configuration and save/cancel the changes.
 
-#### Title: Pre-configure an infrastructure simulation model
-#### Actor: Researcher
-#### Description:
-Each of the infrastructure simulation models needs to be configured so that it
-can be run by *smif*. Models are wrapped using the SectorModel class which
-exposes initialise and simulate methods. 
-Models have input and output parameters, 
-each of which have spatial and temporal resolutions definitions stored in the 
-interval and region registers.
-#### Scenario:
-1. Research navigates to model configuration interface page
-2. As no models have been defined yet, 
-
+## Run a Model Run
 
 #### Title: Run a multi-model simulation model run
 #### Actor: Researcher
 #### Scenario:
 1. Researcher selects a model run configuration, a sidebar shows a visual 
-pre-view of the configuration
+   pre-view of the configuration
 2. Researcher reviews model run configuration
-3. Presses the run button
+3. Researcher presses the "submit run" button
 4. Pop-up notifies researcher that model run has been submitted
-5. A results placeholder which links to the model run is added to results interface
+5. A results placeholder which links to the model run is added to results 
+   interface
 6. When the model run is complete, researcher receives notification that results
    are ready
+
+
+## Decisions
 
 #### Title: Researcher wishes to define a pre-specified planning strategy
 #### Actor: Researcher
 #### Scenario:
 1. Researcher navigates to planning interface
-2. Researcher creates a new empty pre-specified planning strategy and enters a unique name and description
+2. Researcher creates a new empty pre-specified planning strategy and enters 
+   a unique name and description
 3. Researcher selects each of the sectors in turn, and drags an intervention from
    the list populated by the sector models into a timeline and onto an available location
 4. Once the researcher is happy with the configuration of the pre-specified planning
@@ -78,6 +95,39 @@ pre-view of the configuration
 1. {as above}
 2. Interface doesn't let researcher create a new planning strategy and displays a 
    warning message saying that no interventions have been defined.
+
+#### Title: Pre-specified planning
+#### Actor: Decision Manager
+#### Scenario:
+1.
+
+#### Title: Rule-based approach is selected, but no rules are defined
+#### Actor: Decision Layer
+#### Scenario:
+1. 
+
+## Defining Interventions
+
+An Intervention is a possible investment which has a name, a number of 
+required attributes, including `capital cost`, `economic_lifetime`, `capacity` 
+and `operational_life`; other attributes and `location`, but no build date.
+
+#### Title: Import interventions to a sector model from a yaml file
+#### Actor: Researcher
+#### Scenario:
+1. Researcher navigates to the intervention manager screen
+2. Researcher selects sector model for which she wishes to specify interventions
+3. Researcher clicks "import interventions" button, dialogue asks researcher to
+select a file, (dialogue filters to *.yaml, *.yml files).
+4. Researcher selects one or more yaml files and clicks "import" button.
+   Dialogue box closes.
+5. Interventions are imported and appear in intervention list.
+#### Extentions: one or more interventions already exist in list
+1-4 as above.
+
+5. Dialogue box displays list of duplicate interventions.
+   Selecting a duplicate from the list highlighting attributes which differ
+
 
 #### Title: Add an intervention to a sector model with no interventions
 #### Actor: Researcher
@@ -123,16 +173,8 @@ ordered by 'popularity'
 #### Scenario:
 1. 
 
-#### Title: Pre-specified planning
-#### Actor: Decision Manager
-#### Scenario:
-1.
 
-#### Title: Rule-based approach is selected, but no rules are defined
-#### Actor: Decision Layer
-#### Scenario:
-1. 
-
+### Notes
 
 Title: 
 Actor: 
