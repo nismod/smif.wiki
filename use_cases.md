@@ -5,6 +5,7 @@ See - [Actors](./actors#actors) for a list of actors
 ## Contents
 
 - [Configuring Models](./use_cases#configuring-models)
+- [Configuring a System-of-Systems Model](./use_cases#configure-a-system-of-system-model-sosmodel)
 - [Configure a Model Run](./use_cases#configure-a-model-run)
 - [Run a Model Run](./use_cases#run-a-model-run)
 - [Analyse Results](./use_cases#analyse-model-results)
