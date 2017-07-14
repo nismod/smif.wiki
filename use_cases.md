@@ -10,8 +10,34 @@ See - [Actors](./actors#actors) for a list of actors
 - [Run a Model Run](./use_cases#run-a-model-run)
 - [Analyse Results](./use_cases#analyse-model-results)
 - [Decisions](./use_cases#decisions)
+- [Defining Interventions](./use_cases#defining-interventions)
 
 ## Configuring Models
+
+### Usage Narrative: Configuring an energy supply model
+
+Harpreet is an energy modeller who wishes to couple the energy supply 
+simulation model she is developing with an existing water supply model. She
+wants to investigate the resilience of the electricity system
+to constraints on water abstractions during drought events. Harpreet has
+written a wrapper for her model executable using the `smif.SectorModel` class 
+and identified one key input to the model (`electricity_demand`) and 
+two key outputs (`water_demand`, `unmet_demand`).
+Harpreet also writes a spatial and a temporal resolution definition file
+which apply to all inputs and outputs.
+
+Harpreet logs onto the «system» and navigates to her project. She chooses to 
+create a new model configuration, which she names `es_resilience`. She then
+directs the system to her wrapper file,
+registers the spatial and temporal resolutions with the gazateer and uploads
+the data.
+She then adds the inputs and outputs, associating each of them with the spatial
+and temporal resolutions uploaded previously. She checks the visual
+representation of her model configuration and notes the one input and two
+outputs detailed on the diagram. Hovering her mouse over, she can view the
+meta-data associated with the input and outputs. She adds some notes to her 
+configuration, and sets the model version to match that of the model 
+from her version control system.
 
 ### Open Questions
 
@@ -60,6 +86,40 @@ added model configuration
 
 A SosModel is a collection of simulation models with a requirement for
 data input.
+
+### Usage Narrative: Configuring a water energy resilience model
+
+Chris, Harpreet's colleague has finished work on the water supply model, and
+has already configured it using the «system». He's now ready to define a new
+system-of-systems model, which will couple the two simulation models together.
+
+Chris logs into the «system» and selects the `water-energy-resilience` project.
+He navigates to the SosModel configuration page and is follows the instructions
+shown as this is the first time he's configured a SosModel. The instructions
+direct him to add a new configuration. Presented with a list of previously
+defined simulation models, he selects the energy model which was configured by
+his colleague Harpreet `es_resilience`. He reviews the notes and description
+associated with the energy model for any particular issues Harpreet identified.
+He then selects his water model and confirms the additions to his SosModel 
+project.
+
+Now two models exist in the SosModel configuration, Chris needs to link the
+model input and outputs to one another to define dependencies. He connects
+the `water_demand` output from energy model to the `water_demand` input of the
+water supply model. A «system» warning notifies Chris that he has connected
+inputs and outputs with a different spatial temporal resolution. Luckily,
+Chris is prepared, and has written a function to cope with this which he wishes
+to use instead of the default assumption of area weighting. He selects the
+function and adds it to the configuration. Chris now selects the remaining
+input to the energy model, `electricity demand`, and categorises it as an 
+input parameter. Then, he selects the `rainfall` input to the water supply
+model and categorises it as a scenario input. This will allow him to select
+multiple different scenarios when running this SosModel. Finally, Chris uploads
+the `electricity demand` data, selects the spatial and temporal resolution
+already uploaded in the gazateer, and connects the data to the energy model
+input of the same name.
+
+Chris saves the SosModel configuration and goes for a cup of tea.
 
 #### Title: Configure a SosModel from scratch with pre-configured simulation models
 #### Actor: Modeller
