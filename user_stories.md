@@ -26,6 +26,14 @@ __As a__ modeller
 __I want__ to import scenario data
 __So that__ I can run my model in isolation from other models
 
+__As an__ analyst
+__I want__ a unique scenario code (e.g. `hi-hot-AB-29`) to be understandable or explained
+__So that__ I can easily select the scenario I wish to run
+
+__As an__ analyst
+__I want__ to explore the range of scenarios dimensions visually
+__So that__ it is easier to understand the range of uncertainty portrayed across the scenarios
+
 ### Database
 
 __As a__ database administrator
