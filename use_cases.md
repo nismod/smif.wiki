@@ -89,25 +89,25 @@ data input.
 
 ### Usage Narrative: Configuring a water energy resilience model
 
-Chris, Harpreet's colleague has finished work on the water supply model, and
+Chris, Harpreet's colleague, has finished work on the water supply model, and
 has already configured it using the «system». He's now ready to define a new
 system-of-systems model, which will couple the two simulation models together.
 
 Chris logs into the «system» and selects the `water-energy-resilience` project.
-He navigates to the SosModel configuration page and is follows the instructions
+He navigates to the SosModel configuration page and follows the instructions
 shown as this is the first time he's configured a SosModel. The instructions
 direct him to add a new configuration. Presented with a list of previously
 defined simulation models, he selects the energy model which was configured by
 his colleague Harpreet `es_resilience`. He reviews the notes and description
-associated with the energy model for any particular issues Harpreet identified.
-He then selects his water model and confirms the additions to his SosModel 
-project.
+associated with the energy model and scans them for any particular issues 
+Harpreet identified. He then selects his water model and confirms the 
+additions to his SosModel project.
 
 Now two models exist in the SosModel configuration, Chris needs to link the
 model input and outputs to one another to define dependencies. He connects
 the `water_demand` output from energy model to the `water_demand` input of the
 water supply model. A «system» warning notifies Chris that he has connected
-inputs and outputs with a different spatial temporal resolution. Luckily,
+inputs and outputs with a different spatio-temporal resolution. Luckily,
 Chris is prepared, and has written a function to cope with this which he wishes
 to use instead of the default assumption of area weighting. He selects the
 function and adds it to the configuration. Chris now selects the remaining
