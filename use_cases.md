@@ -99,13 +99,13 @@ added model configuration
     5. «system» saves changes to «database»
 
 #### Extensions:
-2.  a. No model configurations exist
+2  a. No model configurations exist
 
-    1. «system» displays message saying that there are no existing configurations
+1. «system» displays message saying that there are no existing configurations
 
-8.   a. Database connection error
+8  a. Database connection error
 
-    1. Resolve connection problems
+1. Resolve connection problems
 
 [^Top](./use_cases#use-cases)
 
@@ -174,48 +174,48 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 11. The focus returns to the list of existing SosModel configurations, now
    displaying the newly created SosModel
 #### Extensions:
-4. a. There are no existing simulation model configurations
+4 a. There are no existing simulation model configurations
 
   1. «system» asks Actor to add a new SosModel configuration
 
-4. b. The required simulatiom model configuration does not exist
+4 b. The required simulatiom model configuration does not exist
 
   1. «system» asks Actor to add a new SosModel configuration
 
-6. None of the simulatiom model configurations have inputs or outputs
+6 None of the simulatiom model configurations have inputs or outputs
 
   1. Edge case - no use for *smif* in this situation. Simulation model
     configurations are invalid
 
-9. Running order is infeasible
+9 Running order is infeasible
 
   1. Raise an error and return to linking of inputs and outputs step
 
-10. Database connection fails and unable to save configuration
+10 Database connection fails and unable to save configuration
 
   1. Save configuration locally to text file
 #### Alternative Flows:
-3.  a. Edit an existing SosModel
+3  a. Edit an existing SosModel
 
-    1. Actor selects SosModel to edit
-    2. «system» retrieves SosModel configuration
-    3. Actor edits SosModel configuration and saves changes
-    4. «system» writes changes to «database»
+1. Actor selects SosModel to edit
+2. «system» retrieves SosModel configuration
+3. Actor edits SosModel configuration and saves changes
+4. «system» writes changes to «database»
 
-3.  b. Copy an existing SosModel
+3  b. Copy an existing SosModel
 
-    1. Actor selects SosModel to copy
-    2. «system» duplicates SosModel configuration and requests unique name
-    3. Actor enters unique name for new SosModel
-    4. «system» writes changes to «database»
+1. Actor selects SosModel to copy
+2. «system» duplicates SosModel configuration and requests unique name
+3. Actor enters unique name for new SosModel
+4. «system» writes changes to «database»
 
-3.  c. Delete an existing SosModel
+3  c. Delete an existing SosModel
 
-    1. Actor views the list of SosModel configurations
-    2. Actor selects SosModel to delete
-    3. «system» requests confirmation of deletion
-    4. Actor confirms deletion
-    5. «system» saves changes to «database»
+1. Actor views the list of SosModel configurations
+2. Actor selects SosModel to delete
+3. «system» requests confirmation of deletion
+4. Actor confirms deletion
+5. «system» saves changes to «database»
 
 
 [^Top](./use_cases#use-cases)
@@ -254,24 +254,24 @@ Actor chooses to create a new model run
     1. **Configure a SosModel**
 
 #### Alternative Flows:
-2.  a. Configure a new model run from an existing model run
+2  a. Configure a new model run from an existing model run
 
-    1. Actor **creates a new Model Run**, checking a tick box
-   indicating that she wishes to copy an existing Model Run
-    2. «system» notifies Actor to choose an existing Model Run
-    3. Actor selects from a list of model run configurations
-    6. New model run is created on «system»
-    7. «system» notifies Actor to enter a unique name for the model run
-    8. Actor is able to edit the configuration and save/cancel the changes.
-    9. «system» tags the model run with a warning symbol if it appears to
-    duplicate an existing model run
-    (nothing is different from the parent model run).
+1. Actor **creates a new Model Run**, checking a tick box
+indicating that she wishes to copy an existing Model Run
+2. «system» notifies Actor to choose an existing Model Run
+3. Actor selects from a list of model run configurations
+6. New model run is created on «system»
+7. «system» notifies Actor to enter a unique name for the model run
+8. Actor is able to edit the configuration and save/cancel the changes.
+9. «system» tags the model run with a warning symbol if it appears to
+duplicate an existing model run
+(nothing is different from the parent model run).
 
-2.  b. Copy an existing Model Run
+2  b. Copy an existing Model Run
 
-2.  c. Delete an existing Model Run
+2  c. Delete an existing Model Run
 
-2.  d. Edit an existing Model Run. Only non-running
+2  d. Edit an existing Model Run. Only non-running
 
 ### Use Case: :white_large_square: Provide scenario data for input parameter :ocean:
 #### Scope:
@@ -303,8 +303,8 @@ chosen SosModel must be linked to scenario data
 6. «system» notifies Actor of successful completion
 7. «system» populates results entry with data from «database»
 #### Extentions:
-3.  a.  Model run fails
-3.  b.  Model is infeasible (optimisation)
+3  a.  Model run fails
+3  b.  Model is infeasible (optimisation)
 
 ### Use Case: :nut_and_bolt: Deploy Model Run :fish:
 
@@ -354,14 +354,14 @@ type (planning/rules/optimisation)
 4. Actor selects a bundle
 5. «system» retrieves bundle from «database» and displays results comparison
 #### Extentions:
-4.  a. Bundle contains model runs with no results
+4  a. Bundle contains model runs with no results
 
-    1. «system» shows results of only model runs with results and warning for
+1. «system» shows results of only model runs with results and warning for
        others
 
-5.  a. Model run results are identical
+5  a. Model run results are identical
 
-    1. «system» displays warning that results difference cannot be shown as
+1. «system» displays warning that results difference cannot be shown as
        results are identical
 
 ### Use Case 8b: Manage Bundles
@@ -383,7 +383,7 @@ comparison of one or more model runs.
 Actor is on the model run page and a successfully completed model run
 exists in the model run list
 #### Scenario:
-0. «system» displays list of model runs
+1. «system» displays list of model runs
 1. Actor selects completed model run in the list of model runs
 5. «system» displays results dashboard for model run
 
@@ -469,33 +469,33 @@ and `operational_life`; other attributes and `location`, but no build date.
 5. «system» saves intervention to the «database»
 
 #### Alternative Flows:
-3.  a. Import interventions from a yaml file
+3  a. Import interventions from a yaml file
 
-    3. Actor clicks "import interventions" button, dialogue asks Actor to
-    select a file, (dialogue filters to *.yaml, *.yml files).
-    4. Actor selects one or more yaml files and clicks "import" button.
-    Dialogue box closes.
-    5. Interventions are imported and appear in intervention list.
+1. Actor clicks "import interventions" button, dialogue asks Actor to
+select a file, (dialogue filters to *.yaml, *.yml files).
+2. Actor selects one or more yaml files and clicks "import" button.
+Dialogue box closes.
+3. Interventions are imported and appear in intervention list.
 
-3. Edit an existing intervention
+3 b. Edit an existing intervention
 
-    1. Actor selects the intervention to edit
-    2. «system» retrieves intervention from database
-    3. Actor makes changes
-    4. «system» writes changes to «database»
+1. Actor selects the intervention to edit
+2. «system» retrieves intervention from database
+3. Actor makes changes
+4. «system» writes changes to «database»
 
-3. Delete an existing intervention
+3 c. Delete an existing intervention
 
-    1. Actor selects the intervention to delete
-    2. «system» requests confirmation
-    3. Actor confirms
-    4. «system» writes changes to «database»
+1. Actor selects the intervention to delete
+2. «system» requests confirmation
+3. Actor confirms
+4. «system» writes changes to «database»
 
 #### Extentions: 
-3.  a. One or more interventions already exist in list
+3  a. One or more interventions already exist in list
 
-    1. «system» displays list of duplicate interventions.
-    2. Actor chooses duplicate from the list to retain
+1. «system» displays list of duplicate interventions.
+2. Actor chooses duplicate from the list to retain
 
 
 
