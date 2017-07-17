@@ -12,6 +12,19 @@ See - [Actors](./actors#actors) for a list of actors
 - [Decisions](./use_cases#decisions)
 - [Defining Interventions](./use_cases#defining-interventions)
 
+## Run
+
+### Use Case 1: :house: Run an Analysis :cloud:
+
+#### Primary Actor: Modeller
+#### Level: Summary
+#### Main Success Scenario:
+1. Modeller **configures an infrastructure simulation model**
+2. Modeller **configures a system-of-systems model**
+3. Modeller **sets up a model run**
+4. Some time later, Modeller **performs a model run**
+5. Modeller **analyses results**
+
 ## Configuring Models
 
 ### Usage Narrative: Configuring an energy supply model
@@ -43,20 +56,19 @@ from her version control system.
 
 - How do we manage simulation model versions from the interface?
 
-### Use Cases
-
-#### Title: Configure a single infrastructure simulation model
+### Use Case 1: :black_large_square: Configure an infrastructure simulation model :ocean:
 #### Actor: Modeller
+#### Level: User goal
 #### Description:
 Each of the infrastructure simulation models needs to be configured so that it
 can be run by *smif*. Models are wrapped using the SectorModel class which
-exposes initialise and simulate methods. 
+exposes `initialise` and `simulate` methods. 
 Models have input and output parameters, 
 each of which have spatial and temporal resolutions definitions stored in the 
 interval and region registers.
 #### Scenario:
 1. Actor navigates to model configuration interface page
-2. As no models have been defined yet, empty state screen displays instructions
+2. As no models have been defined yet, empty state screen displays instructions 
 on how to add a new model
 3. Actor presses the "+" button to add a new model configuration
 4. "Add model" form is displayed with entries for model name, 
@@ -69,16 +81,22 @@ and the model configuration directory.
 7. Interface returns focus to model configuration interface page now displaying
 added model configuration
 
-#### Title: Edit an existing infrastructure simulation model configuration
-#### Actor: Modeller
+### Use Case 2: :black_large_square: Edit an existing infrastructure simulation model configuration :ocean:
+#### Primary Actor: Modeller
+#### Support Actor: Database
+#### Level: User goal
 #### Scenario:
-1. Actor navigates to model configuration interface page
-2. A list of model configurations are displayed
-3. Actor clicks on the configuration she wishes to edit
+0. Actor views the list of model configurations
+1. Actor selects model configuration to edit
+2. «system» requests configuration data from database
 4. "Edit model configuration" form is displayed with entries for various 
    attributes.
-5. Actor edits the entries and clicks "Save changes"
-6. Interface returns focus to model configuration interface page
+5. Actor edits the entries and saves changes
+#### Extensions:
+1a. No model configurations exist
+    «system» displays message saying that there are no existing configuratios
+2a. Database connection error
+    Resolve connection problems
 
 [^Top](./use_cases#use-cases)
 
@@ -121,7 +139,7 @@ input of the same name.
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
-#### Title: Configure a SosModel from scratch with pre-configured simulation models
+### Use Case 3: :black_large_square: Configure a SosModel :ocean:
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to SosModel configuration
@@ -138,17 +156,30 @@ Chris saves the SosModel configuration and goes for a cup of tea.
    dependencies, or accepts the default assumption of area weighting
 9. The system computes the running order of the models suggested by the graph
    of dependencies and indicates where iteration will be necessary
-7. When happy with the collection of simulation models in the SosModel, the
+10. When happy with the collection of simulation models in the SosModel, the
    defined dependencies, the running order, and the remaining inputs 
    and outputs, the Actor saves the configuration
-8. The focus returns to the list of exsiting SosModel configurations, now
+11. The focus returns to the list of exsiting SosModel configurations, now
    displaying the newly created SosModel
+#### Extensions:
+4a. There are no existing simulation model configurations
+  - Actor is encouraged to add a new SosModel configuration
+
+6a. None of the simulatiom model configurations have inputs or outputs
+  - Edge case - no use for *smif* in this situation. Simulation model configurations
+    are invalid
+
+9a. Running order is infeasible
+  - Raise an error and return to linking of inputs and outputs step
+
+10a. Database connection fails and unable to save configuration
+  - Save configuration locally to text file
 
 [^Top](./use_cases#use-cases)
 
 ## Configure a Model Run
 
-#### Title: Configure a model run from scratch with a pre-configured SoSModel
+### Use Case 5: Configure a Model Run
 #### Actor: Modeller
 #### Description:
 The model run configuration is where all meta data associated with selecting
@@ -175,7 +206,7 @@ for which the model will run
  these are requested or imported into the model configuration.
  9. Now that the configuration is complete, the Actor clicks the 'Save'
  button and the model run configuration is added to the Model Run list.
-
+m§§
 #### Extension: Configure a new model run from an existing model run
 1. Actor navigates to the model run screen
 2. Actor creates a new model run configuration, checking a tick box 
@@ -195,7 +226,7 @@ for which the model will run
 
 ## Run a Model Run
 
-#### Title: Run a multi-model simulation model run
+### Use Case 6: Run a multi-model simulation model run
 #### Actor: Modeller
 #### Scenario:
 1. Actor selects a model run configuration, a sidebar shows a visual 
@@ -212,7 +243,7 @@ for which the model will run
 
 ## Analyse Model Results
 
-#### Title: Check the value of a results parameter for a recent model run
+### Use Case 7: Check the value of a results parameter for a recent model run
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to results viewer interface
@@ -221,13 +252,13 @@ for which the model will run
 3. Actor selects filter for 'recent runs'
 4. Interface displays parameter values for previous 5 model runs
 
-#### Title: Compare the result of two model runs
+### Use Case 8: Compare the result of two model runs
 #### Actor: Analyst
 #### Scenario:
 1. Analyst navigates to results viewer interface
 2. 
 
-#### Title: View results for a recent model run
+#### Use Case 9: View results for a recent model run
 #### Actor: Modeller
 #### Precondition: 
 Actor is on the model run page and a successfully completed model run 
@@ -248,9 +279,7 @@ control of a decision maker. For all practical purposes, models treat scenarios
 as a source of input parameter values. As with other data sources, scenarios
 have a spatial and temporal resolution.
 
-### Use Cases
-
-#### Title: Import new scenario data to the scenario database from a flat file
+### Use Case 10: Import new scenario data to the scenario database from a flat file
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to the data management page
@@ -264,7 +293,7 @@ resolutions
 
 ## Decisions
 
-#### Title: Define a pre-specified planning strategy
+### Use Case 11: Define a pre-specified planning strategy
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to planning interface
