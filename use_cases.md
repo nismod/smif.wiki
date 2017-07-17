@@ -67,18 +67,16 @@ Models have input and output parameters,
 each of which have spatial and temporal resolutions definitions stored in the 
 interval and region registers.
 #### Scenario:
-1. Actor navigates to model configuration interface page
-2. As no models have been defined yet, empty state screen displays instructions 
-on how to add a new model
-3. Actor presses the "+" button to add a new model configuration
-4. "Add model" form is displayed with entries for model name, 
-e.g. `energy_supply` the path to the model wrapper 
-e.g. `/models/energy_supply/run.py`, 
-chooses from the classname e.g. `EnergySupplyWrapper`,
-and the model configuration directory.
-5. Actor enters information and clicks "Save"
-6. Model configuration is saved to «data store»
-7. Interface returns focus to model configuration interface page now displaying
+1. Actor navigates to simulation model configuration interface page
+2. «system» displays a list of existing simulation model configurations
+3. Actor adds a new simulation model configuration
+4. Actor enters unique model name, the path to the model wrapper,
+   and the model configuration directory.
+5. «system» displays list of classnames in model wrapper
+6. Actor chooses the classname from list
+7. Actor saves simulation model configuration
+8. «system» saves configuration to «database»
+9. «system» returns focus to model configuration interface page now displaying
 added model configuration
 
 ### Use Case 2: :black_large_square: Edit an existing infrastructure simulation model configuration :ocean:
@@ -86,7 +84,7 @@ added model configuration
 #### Support Actor: Database
 #### Level: User goal
 #### Scenario:
-0. Actor views the list of model configurations
+1. Actor views the list of model configurations
 1. Actor selects model configuration to edit
 2. «system» requests configuration data from database
 4. "Edit model configuration" form is displayed with entries for various 
@@ -114,12 +112,13 @@ system-of-systems model, which will couple the two simulation models together.
 Chris logs into the «system» and selects the `water-energy-resilience` project.
 He navigates to the SosModel configuration page and follows the instructions
 shown as this is the first time he's configured a SosModel. The instructions
-direct him to add a new configuration. Presented with a list of previously
-defined simulation models, he selects the energy model which was configured by
-his colleague Harpreet `es_resilience`. He reviews the notes and description
-associated with the energy model and scans them for any particular issues 
-Harpreet identified. He then selects his water model and confirms the 
-additions to his SosModel project.
+direct him to add a create a new SosModel configuration. Presented with a list 
+of previously defined simulation models, he selects the energy model which was 
+configured by his colleague Harpreet called `es_resilience`. He reviews the 
+notes and description associated with the energy model and scans them for any 
+particular issues Harpreet identified. 
+He then selects his water model and confirms the additions to his SosModel 
+project.
 
 Now two models exist in the SosModel configuration, Chris needs to link the
 model input and outputs to one another to define dependencies. He connects
@@ -129,27 +128,29 @@ inputs and outputs with a different spatio-temporal resolution. Luckily,
 Chris is prepared, and has written a function to cope with this which he wishes
 to use instead of the default assumption of area weighting. He selects the
 function and adds it to the configuration. Chris now selects the remaining
-input to the energy model, `electricity demand`, and categorises it as an 
-input parameter. Then, he selects the `rainfall` input to the water supply
-model and categorises it as a scenario input. This will allow him to select
-multiple different scenarios when running this SosModel. Finally, Chris uploads
-the `electricity demand` data, selects the spatial and temporal resolution
-already uploaded in the gazateer, and connects the data to the energy model
-input of the same name.
+input to the energy model, `electricity demand`, and categorises its source as 
+a scenario input. Then, he selects the `rainfall` input to the water supply
+model and categorises its source as a scenario input. This will allow him to 
+select multiple different scenarios when running this SosModel i.e. defer the
+selection of the input parameters to the definition of the model run. Finally, 
+Chris uploads the `electricity demand` scenario data, selects the spatial and 
+temporal resolution already uploaded in the gazateer, and connects the data to 
+the  energy model input of the same name.
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
-### Use Case 3: :black_large_square: Configure a SosModel :ocean:
+### Use Case 3: :black_large_square: Create a new SosModel :ocean:
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to SosModel configuration
-2. An empty state splash screen shows that no SosModels have yet been configured
-3. Actor clicks "add new SosModel"
-4. Actor selects from a list of available simulation model configurations
-5. Actor can edit simulation model configurations is required
-6. Actor is notified of all the model inputs required and the model outputs
-   produced by the SosModel (the collection of all outputs generated by the
-   simulation models)
+2. «system» shows list of existing SosModel configurations
+3. Actor creates a new SosModel
+3. «system» displays a list of available simulation model configurations
+4. Actor selects one or more simulation models from list
+5. Actor can add or edit simulation model configurations as required
+6. «system» provides list of all the model inputs required and the model 
+   outputs produced by the SosModel (the collection of all outputs generated 
+   by the simulation models)
 7. Actor links the inputs and outputs between pairs of models, where relevant, 
    to define the data dependencies between the models
 8. Actor defines custom spatio-temporal conversion functions along each of the
@@ -162,73 +163,105 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 11. The focus returns to the list of exsiting SosModel configurations, now
    displaying the newly created SosModel
 #### Extensions:
-4a. There are no existing simulation model configurations
-  - Actor is encouraged to add a new SosModel configuration
+4. a. There are no existing simulation model configurations
+  
+  1. «system» asks Actor to add a new SosModel configuration
 
-6a. None of the simulatiom model configurations have inputs or outputs
-  - Edge case - no use for *smif* in this situation. Simulation model configurations
-    are invalid
+4. b. The required simulatiom model configuration does not exist
 
-9a. Running order is infeasible
-  - Raise an error and return to linking of inputs and outputs step
+  1. «system» asks Actor to add a new SosModel configuration
 
-10a. Database connection fails and unable to save configuration
-  - Save configuration locally to text file
+6. None of the simulatiom model configurations have inputs or outputs
+  
+  1. Edge case - no use for *smif* in this situation. Simulation model 
+    configurations are invalid
+
+9. Running order is infeasible
+  
+  1. Raise an error and return to linking of inputs and outputs step
+
+10. Database connection fails and unable to save configuration
+  
+  1. Save configuration locally to text file
 
 [^Top](./use_cases#use-cases)
 
-## Configure a Model Run
+### Use Case: :white_large_square: Create a new Model Run :ocean:
+#### Scope: 
+#### Trigger:
+Actor chooses to create a new model run
+#### Primary Actor: Modeller
+#### Main Success Scenario:
+1. «system» notifies Actor to enter a unique name for the model run
+2. «system» adds timestamp of model run creation
+3. «system» presents list of pre-configured SosModels
+4. Actor chooses SosModel configuration from list
+5. «system» writes Model Run to database
+#### Extensions
+4. No SosModel definitions have been configured
 
-### Use Case 5: Configure a Model Run
-#### Actor: Modeller
+    1. **Configure a SosModel**
+
+
+## :black_large_square: Configure a Model Run :ocean: 
+
+### Use Case 4: Configure a Model Run
+#### Primary Actor: Modeller
+#### Supporting Actors: Database
 #### Description:
 The model run configuration is where all meta data associated with selecting
 scenarios, timesteps, narratives, and system-of-system models are stored.
-#### Scenario:
+#### Main Success Scenario:
 1. Actor navigates to the model run screen
-2. Actor creates a new model run configuration
-3. Interface notifies Actor to enter a unique name for the model run
-4. First, Actor chooses from a list of time steps which define the years
-for which the model will run
-4. Actor chooses to add an existing SosModel configuration,
- selecting the model name e.g. `energy_and_water` from a list of pre-configured SoSModels
- 5. As the SosModel has been pre-configured, all meta-data regarding model inputs and outputs already exists for each of the sector models
- 6. For all pre-defined inputs which do not match to a data source (either an
- external data source or another model output), a visual warning is raised
- 5. Actor chooses to add scenario data for the input parameter
- `electricity_demand`. Actor clicks the `electricity_demand` input logo,
- and a dialogue pops up displaying the choices to link to model output, or to
- external data source. 
- 6. Actor chooses external data source.
- 7. External data source dialogue enables Actor to select the file or 
- database table, and the relevant spatial and temporal resolution.
- 8. If the spatial and temporal resolution definitions do not yet exist, 
- these are requested or imported into the model configuration.
- 9. Now that the configuration is complete, the Actor clicks the 'Save'
- button and the model run configuration is added to the Model Run list.
-m§§
-#### Extension: Configure a new model run from an existing model run
-1. Actor navigates to the model run screen
-2. Actor creates a new model run configuration, checking a tick box 
-   indicating that she wishes to copy an existing configuration
-3. Interface notifies Actor to choose an existing configuration
-4. Actor selects from a list of model run configurations, 
-   with a helpful preview of the model run contents displayed in a sidebar 
-   when a model run is selected
-5. Actor confirms selection with a button click
-6. New model run is created
-7. Interface notifies Actor to enter a unique name for the model run
-8. Actor is able to edit the configuration and save/cancel the changes.
-9. System tags the model run with a warning symbol if it appears to duplicate
-   an existing model run (nothing is different from the parent model run). 
+2. Actor **creates a new model run**
+3. Actor chooses from a list of time steps which define the years for which 
+   the model will run
+4. For all inputs to the SosModel which do not match to a data source 
+   (either an external data source or another model output), «system» displays
+   a warning
+5. For each input parameter; Actor **provides data for input parameter**
+6. Actor saves the model run configuration
+7. «system» saves new configuration to the «database»
+8. «system» adds displays configuration name and summary metadata in the 
+   Model Run list
+
+#### Extensions
+2. Configure a new model run from an existing model run
+
+    1. Actor **creates a new Model Run**, checking a tick box 
+   indicating that she wishes to copy an existing Model Run
+    2. «system» notifies Actor to choose an existing Model Run
+    3. Actor selects from a list of model run configurations
+    6. New model run is created on «system»
+    7. «system» notifies Actor to enter a unique name for the model run
+    8. Actor is able to edit the configuration and save/cancel the changes.
+    9. «system» tags the model run with a warning symbol if it appears to 
+    duplicate an existing model run 
+    (nothing is different from the parent model run).
+
+
+### Use Case: :white_large_square: Provide scenario data for input parameter :ocean:
+#### Scope: 
+Within a Model Run definition, any free-hanging input parameters in the 
+chosen SosModel must be linked to scenario data
+#### Primary Actor: Modeller
+#### Main Success Scenario:
+1. Actor chooses to add scenario data for the input parameter.
+4. «system» displays list of available scenarios
+5. Actor selects one of the scenarios
+#### Extensions:
+4. No scenarios have been defined
+
+    1. «system» asks Actor to define scenario data sources
 
 [^Top](./use_cases#use-cases)
 
 ## Run a Model Run
 
-### Use Case 6: Run a multi-model simulation model run
-#### Actor: Modeller
-#### Scenario:
+### Use Case 6: Run a model run
+#### Primary Actor: Modeller
+#### 
+Scenario:
 1. Actor selects a model run configuration, a sidebar shows a visual 
    preview of the configuration
 2. Actor reviews model run configuration

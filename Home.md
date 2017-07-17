@@ -10,14 +10,21 @@ Useful resources
 
 ### Design Scope
 :house: Organisation
+
 :black_large_square: System (black box) 
+
 :white_large_square: System (white box)
+
 :nut_and_bolt: Component
 
 ### Goal Level
 
 :cloud: Very high summary
+
 :dove: Summary
+
 :ocean: User-goal
+
 :fish: Subfunction
+
 :octopus: Too Low
