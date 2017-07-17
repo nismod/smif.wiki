@@ -58,12 +58,12 @@ __So that__ I can understand why and how model results differ
 ### Configuration
 
 __As a__ modeller
-__I want__ to configure my simulation model once
-__So that__ I can use it in multiple different SosModels
+__I want__ to configure my simulation model
+__So that__ I can use it in multiple different system-of-system model
 
 __As a__ modeller
-__I want__ to configure system-of-system models once
-__So that__ I can reuse my SosModels in multiple model runs
+__I want__ to configure a system-of-system model
+__So that__ I can reuse my SosModel in multiple model runs
 
 __As a__ modeller
 __I want__ the system to tell me if the models require input parameter data which is not yet provided
@@ -86,3 +86,15 @@ __So that__ I can run a SosModel to see what happens
 __As a__ developer
 __I want__ to view a log of optimisation interations
 __So that__ I can debug my optimisation algorithm
+
+__As a__ modeller
+__I want__ to configure a decision manager with different algorithms
+__So that__ I can explore the decision space of a system-of-systems model
+
+__As a__ decision manager
+__I want__ to see a list of available interventions
+__So that__ I can pick one or more
+
+__As a__ decision manager
+__I want__ to run a SosModel in an iteration
+__So that__ I can see the effect of my choice of interventions
