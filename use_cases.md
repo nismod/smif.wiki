@@ -8,20 +8,20 @@ See - [Actors](./actors#actors) for a list of actors
   - [Run Analysis](./use_cases#run)
   - [Setup Data](./use_cases#data)
 - Input data
-  - [Scenarios and Scenario Sets](./use_cases#scenario-and-scenario-sets)
+  - [Scenarios and Scenario Sets](./use_cases#scenarios-and-scenario-sets)
   - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
 - Configuring individual and collections of models
   - [Defining Interventions](./use_cases#defining-interventions)
   - [Configuring Models](./use_cases#configuring-models)
   - [Configuring a System-of-Systems Model](./use_cases#configure-a-system-of-system-model-sosmodel)
 - Performing model runs and analysing results
-  - [Configure a Model Run](./use_cases#configure-a-model-run)
+  - [Configure a Model Run](./use_cases#configure-model-runs)
   - [Run a Model Run](./use_cases#run-a-model-run)
   - [Analyse Results](./use_cases#analyse-model-results)
 - Technical Details
   - [Decisions](./use_cases#decisions)
 
-
+[^Top](./use_cases#use-cases)
 
 ## Run
 
@@ -37,6 +37,8 @@ See - [Actors](./actors#actors) for a list of actors
 4. Some time later, Actor **performs a model run**
 5. Actor **analyses results**
 
+[^Top](./use_cases#use-cases)
+
 ## Data
 
 ### Use Case: :black_large_square: Manage Data :cloud:
@@ -45,18 +47,30 @@ See - [Actors](./actors#actors) for a list of actors
 #### Main Success Scenario:
 1. Actor **Manages Scenario Sets**
 2. Actor **Manages Narrative Sets**
+3. Actor **Manages Spatial Resolution Sets**
+4. Actor **Manages Temporal Resolution Sets**
+
+[^Top](./use_cases#use-cases)
 
 ## Scenarios and Scenario Sets
 
-A _Scenario_ is a source of data which is used to manage uncertainties beyond the
-control of a decision maker. For all practical purposes, models treat scenarios
-as a source of input parameter values. As with other data sources, scenarios
-have a spatial and temporal resolution.
+A _Scenario_ is a source of data which is used to manage uncertainties beyond 
+the control of a decision maker. For all practical purposes, models treat 
+scenarios as a source of input parameter values. As with other data sources, 
+scenarios have a spatial and temporal resolution.
 
 A _Scenario Set_ is a collection of scenarios of the same type.
 When configuring a _SosModel_, free inputs to a model will be associated with
 a _Scenario Set_, deferring the choice of scenario to the definition of the 
 _Model Run_.
+
+### Usage Narrative:
+
+Chris uploads the `electricity demand` scenario data using the scenario manager.
+He first defines a new scenario set called `Demand Scenarios`, then adds the
+`central electricity demand` scenario to the set, uploading the data from a 
+flat file. He then selects the spatial and temporal resolution already uploaded 
+in the gazateer to associate with the `central electricity demand scenario`.
 
 ### Use Case : Manage Scenario Sets
 #### Actor: Data Guru
@@ -84,14 +98,13 @@ _Model Run_.
 ### Use Case 10: Manage Scenarios
 #### Actor: Modeller
 #### Scenario:
-1. Actor navigates to the data management page
-2. «system» displays list of existing scenarios
-3. Actor creates a new scenario
-4. «system» displays import dialogue
-5. Actor selects a flat file containing value, locational and time data
-6. Actor selects relevant metadata including appropriate spatial and temporal
+1. «system» displays list of existing scenarios
+2. Actor creates a new scenario
+3. «system» displays import dialogue
+4. Actor selects a flat file containing value, locational and time data
+5. Actor selects relevant metadata including appropriate spatial and temporal
    resolutions
-7. «system» reads in data and writes to «database»
+6. «system» reads in data and writes to «database»
 #### Alternative Flows:
 3 a. Actor edits an existing scenario
 
@@ -138,7 +151,7 @@ _Model Run_.
 1. «system» displays list of existing narratives
 2. Actor creates a new narrative
 3. Actor **configures narrative**
-4. «system» reads in data and writes to «database»
+4. «system» writes to «database»
 #### Alternative Flows:
 3 a. Actor edits an existing narrative
 
@@ -157,6 +170,10 @@ _Model Run_.
 #### Actor: Modeller
 #### Scenario:
 To be written
+
+[^Top](./use_cases#use-cases)
+
+## Spatial and Temporal Resolutions
 
 [^Top](./use_cases#use-cases)
 
@@ -213,7 +230,7 @@ Dialogue box closes.
 1. «system» displays list of duplicate interventions.
 2. Actor chooses duplicate from the list to retain
 
-
+[^Top](./use_cases#use-cases)
 
 ## Configuring Models
 
@@ -308,12 +325,13 @@ data input.
 
 Chris, Harpreet's colleague, has finished work on the water supply model, and
 has already configured it using the «system». He's now ready to define a new
-system-of-systems model, which will couple the two simulation models together.
+system-of-systems model (SosModel), which will couple the two simulation models
+together.
 
 Chris logs into the «system» and selects the `water-energy-resilience` project.
 He navigates to the SosModel configuration page and follows the instructions
 shown as this is the first time he's configured a SosModel. The instructions
-direct him to add a create a new SosModel configuration. Presented with a list
+direct him to create a new SosModel configuration. Presented with a list
 of previously defined simulation models, he selects the energy model which was
 configured by his colleague Harpreet called `es_resilience`. He reviews the
 notes and description associated with the energy model and scans them for any
@@ -322,9 +340,11 @@ He then selects his water model and confirms the additions to his SosModel
 project.
 
 Now two models exist in the SosModel configuration, Chris needs to link the
-model input and outputs to one another to define dependencies. He connects
-the `water_demand` output from energy model to the `water_demand` input of the
-water supply model. A «system» warning notifies Chris that he has connected
+model input and outputs to one another to define dependencies. The «system»
+displays a visual representation of the models inputs and outputs.
+He connects the `water_demand` output from energy model to the `water_demand` 
+input of the water supply model. 
+A «system» warning notifies Chris that he has connected
 inputs and outputs with a different spatio-temporal resolution. Luckily,
 Chris is prepared, and has written a function to cope with this which he wishes
 to use instead of the default assumption of area weighting. He selects the
@@ -333,9 +353,7 @@ input to the energy model, `electricity demand`, and categorises its source as
 a scenario input. Then, he selects the `rainfall` input to the water supply
 model and categorises its source as a scenario input. This will allow him to
 select multiple different scenarios when running this SosModel i.e. defer the
-selection of the input parameters to the definition of the model run. Finally,
-Chris uploads the `electricity demand` scenario data, selects the spatial and
-temporal resolution already uploaded in the gazateer.
+selection of the input parameters to the definition of the model run. 
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
@@ -345,22 +363,22 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 1. Actor navigates to SosModel configuration
 2. «system» shows list of existing SosModel configurations
 3. Actor creates a new SosModel
-3. «system» displays a list of available simulation model configurations
-4. Actor selects one or more simulation models from list
-5. Actor **manages simulation models** as required
-6. «system» provides list of the aggregate model inputs required and the model
+4. «system» displays a list of available simulation model configurations
+5. Actor selects one or more simulation models from list
+6. Actor **manages simulation models** as required
+7. «system» provides list of the aggregate model inputs required and the model
    outputs produced by the collection of simulation models
-7. Actor links the inputs and outputs between pairs of models, where relevant,
+8. Actor links the inputs and outputs between pairs of models, where relevant,
    to define the data dependencies between the models
-8. Actor defines custom spatio-temporal conversion functions along each of the
+9. Actor defines custom spatio-temporal conversion functions along each of the
    dependencies, or accepts the default assumption of area weighting
-9. «system» computes the running order of the models suggested by the graph
+10. «system» computes the running order of the models suggested by the graph
    of dependencies and indicates where iteration will be necessary
-10. When happy with the collection of simulation models in the SosModel, the
+11. When happy with the collection of simulation models in the SosModel, the
    defined dependencies, the running order, and the remaining inputs
    and outputs, the Actor saves the configuration
-10. «system» validates SosModel configuration
-11. The focus returns to the list of existing SosModel configurations, now
+12. «system» validates SosModel configuration
+13. The focus returns to the list of existing SosModel configurations, now
    displaying the newly created SosModel
 #### Extensions:
 4 a. There are no existing simulation model configurations
@@ -371,16 +389,16 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 
   1. «system» asks Actor to add a new SosModel configuration
 
-6 None of the simulatiom model configurations have inputs or outputs
+7 None of the simulation model configurations have inputs or outputs
 
   1. Edge case - no use for *smif* in this situation. Simulation model
     configurations are invalid
 
-9 Running order is infeasible
+10 Running order is infeasible
 
   1. Raise an error and return to linking of inputs and outputs step
 
-10 Database connection fails and unable to save configuration
+13 Database connection fails and unable to save configuration
 
   1. Save configuration locally to text file
 #### Alternative Flows:
@@ -452,7 +470,7 @@ Actor chooses to create a new model run
 4. For all inputs to the SosModel which do not match to a data source
    (either an external data source or another model output), «system» displays
    a warning
-5. For each input parameter; Actor **provides data for input parameter**
+5. For each input parameter: Actor **provides data for input parameter**
 6. Actor saves the model run configuration
 7. «system» saves new configuration to the «database»
 8. «system» adds displays configuration name and summary metadata in the
@@ -469,10 +487,10 @@ Actor chooses to create a new model run
 indicating that she wishes to copy an existing Model Run
 2. «system» notifies Actor to choose an existing Model Run
 3. Actor selects from a list of model run configurations
-6. New model run is created on «system»
-7. «system» notifies Actor to enter a unique name for the model run
-8. Actor is able to edit the configuration and save/cancel the changes.
-9. «system» tags the model run with a warning symbol if it appears to
+4. New model run is created on «system»
+5. «system» notifies Actor to enter a unique name for the model run
+6. Actor is able to edit the configuration and save/cancel the changes.
+7. «system» tags the model run with a warning symbol if it appears to
 duplicate an existing model run
 (nothing is different from the parent model run).
 
@@ -482,7 +500,7 @@ duplicate an existing model run
 
 2  d. Edit an existing Model Run. Only non-running
 
-### Use Case: :white_large_square: Provide scenario data for input parameter :ocean:
+### Use Case: :white_large_square: Provide data for input parameter :ocean:
 #### Scope:
 Within a Model Run definition, any free-hanging input parameters in the
 chosen SosModel must be linked to scenario data
@@ -621,8 +639,6 @@ exists in the model run list
 
 [^Top](./use_cases#use-cases)
 
-
-
 ## Decisions
 
 ### Use Case 11: Define a pre-specified planning strategy
@@ -666,10 +682,6 @@ exists in the model run list
 
 [^Top](./use_cases#use-cases)
 
-
-
-[^Top](./use_cases#use-cases)
-
 # Notes
 
 Title:
@@ -686,3 +698,5 @@ Stakeholders:
 Technology list:
 Scope:
 Level:
+
+[^Top](./use_cases#use-cases)
