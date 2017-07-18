@@ -4,6 +4,8 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Contents
 
+- Summary
+  - [Run Analysis](./use_cases#run)
 - Input data
   - [Scenarios and Scenario Sets](./use_cases#scenario-and-scenario-sets)
   - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
