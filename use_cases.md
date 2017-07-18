@@ -6,11 +6,12 @@ See - [Actors](./actors#actors) for a list of actors
 
 - Summary
   - [Run Analysis](./use_cases#run)
+  - [Setup Data](./use_cases#data)
 - Input data
   - [Scenarios and Scenario Sets](./use_cases#scenario-and-scenario-sets)
   - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
-  - [Defining Interventions](./use_cases#defining-interventions)
 - Configuring individual and collections of models
+  - [Defining Interventions](./use_cases#defining-interventions)
   - [Configuring Models](./use_cases#configuring-models)
   - [Configuring a System-of-Systems Model](./use_cases#configure-a-system-of-system-model-sosmodel)
 - Performing model runs and analysing results
@@ -27,14 +28,23 @@ See - [Actors](./actors#actors) for a list of actors
 ### Use Case 1: :house: Run an Analysis :cloud:
 
 #### Primary Actor: Modeller
-#### Level: Summary
+#### Level: Enterprise
 #### Main Success Scenario:
-1. Modeller **manages data**
-1. Modeller **manages infrastructure simulation models**
-2. Modeller **manages system-of-systems models**
-3. Modeller **manages model runs**
-4. Some time later, Modeller **performs a model run**
-5. Modeller **analyses results**
+1. Actor **manages data**
+1. Actor **manages infrastructure simulation models**
+2. Actor **manages system-of-systems models**
+3. Actor **manages model runs**
+4. Some time later, Actor **performs a model run**
+5. Actor **analyses results**
+
+## Data
+
+### Use Case: :black_large_square: Manage Data :cloud:
+#### Primary Actor: Modeller
+#### Level: System
+#### Main Success Scenario:
+1. Actor **Manages Scenario Sets**
+2. Actor **Manages Narrative Sets**
 
 ## Scenarios and Scenario Sets
 
@@ -122,11 +132,47 @@ _Model Run_.
   2. «system» requests delete confirmation
   4. «system» write changes to database
 
+### Use Case: Manage Narratives
+#### Actor: Modeller
+#### Scenario:
+1. «system» displays list of existing narratives
+2. Actor creates a new narrative
+3. Actor **configures narrative**
+4. «system» reads in data and writes to «database»
+#### Alternative Flows:
+3 a. Actor edits an existing narrative
+
+  1. Actor selects existing narrative from the list
+  2. Actor amends attributes
+  3. Actor save changes
+  4. «system» write changes to database
+
+3 b. Actor deletes an existing narrative
+
+  1. Actor selects existing narrative from the list
+  2. «system» requests confirmation
+  4. «system» write changes to database
+
+### Use Case: Configure Narrative
+#### Actor: Modeller
+#### Scenario:
+To be written
+
+[^Top](./use_cases#use-cases)
+
 ## Defining Interventions
 
-An Intervention is a possible investment which has a name, a number of
+An Intervention is a possible action which has a name, a number of
 required attributes, including `capital cost`, `economic_lifetime`, `capacity`
-and `operational_life`; other attributes and `location`, but no build date.
+and `operational_life`, other attributes and `location`, but no build date.
+
+Interventions are intrinsically linked to simulation models in that they 
+correspond to one, and only one simulation model.
+
+Interventions are collected into a package within a _SoSModel_ so that the 
+_Decision Manager_ can choose which to perform, where and when. 
+The _Intervention_ is the smallest divisible unit of a decision within the
+framework.
 
 ### Use Case: Manage Interventions
 
