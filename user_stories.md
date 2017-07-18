@@ -2,13 +2,15 @@
 
 Focus on the intent. Express one need.
 
-__As a__...
-__I want__...
-__So that__...
+## Template
+
+__As a__
+__I want__
+__So that__
 
 See - [Actors](./actors#actors) for a list of actors used in this document
 
-### Scenarios
+## Scenarios
 
 __As a__ modeller 
 __I want__ to select a different scenario
@@ -34,7 +36,7 @@ __As an__ analyst
 __I want__ to explore the range of scenarios dimensions visually
 __So that__ it is easier to understand the range of uncertainty portrayed across the scenarios
 
-### Database
+## Database
 
 __As a__ database administrator
 __I want__ to define user groups
@@ -49,13 +51,13 @@ __I want__ to identify the versions of models used to generate results
 __So that__ I can match changes in model code to changes in model results
 
 
-### Provenance
+## Provenance
 
 __As an__ analyst
 __I want__ to compare model inputs and results between model runs
 __So that__ I can understand why and how model results differ
 
-### Configuration
+## Configuration
 
 __As a__ modeller
 __I want__ to configure my simulation model
@@ -69,7 +71,11 @@ __As a__ modeller
 __I want__ the system to tell me if the models require input parameter data which is not yet provided
 __So that__ it is easier to provide a SosModel with the correct data
 
-### Decisions
+__As a__ modeller
+__I want__ to associate a SosModel input with a Scenario Set
+__So that__ I can choose between scenarios when defining a model run
+
+## Decisions
 
 __As a__ modeller
 __I want__ to define a pre-specified planning pipeline

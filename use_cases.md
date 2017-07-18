@@ -4,13 +4,21 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Contents
 
-- [Configuring Models](./use_cases#configuring-models)
-- [Configuring a System-of-Systems Model](./use_cases#configure-a-system-of-system-model-sosmodel)
-- [Configure a Model Run](./use_cases#configure-a-model-run)
-- [Run a Model Run](./use_cases#run-a-model-run)
-- [Analyse Results](./use_cases#analyse-model-results)
-- [Decisions](./use_cases#decisions)
-- [Defining Interventions](./use_cases#defining-interventions)
+- Input data
+  - [Scenarios and Scenario Sets](./use_cases#scenario-and-scenario-sets)
+  - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
+  - [Defining Interventions](./use_cases#defining-interventions)
+- Configuring individual and collections of models
+  - [Configuring Models](./use_cases#configuring-models)
+  - [Configuring a System-of-Systems Model](./use_cases#configure-a-system-of-system-model-sosmodel)
+- Performing model runs and analysing results
+  - [Configure a Model Run](./use_cases#configure-a-model-run)
+  - [Run a Model Run](./use_cases#run-a-model-run)
+  - [Analyse Results](./use_cases#analyse-model-results)
+- Technical Details
+  - [Decisions](./use_cases#decisions)
+
+
 
 ## Run
 
@@ -19,11 +27,145 @@ See - [Actors](./actors#actors) for a list of actors
 #### Primary Actor: Modeller
 #### Level: Summary
 #### Main Success Scenario:
+1. Modeller **manages data**
 1. Modeller **manages infrastructure simulation models**
 2. Modeller **manages system-of-systems models**
 3. Modeller **manages model runs**
 4. Some time later, Modeller **performs a model run**
 5. Modeller **analyses results**
+
+## Scenarios and Scenario Sets
+
+A _Scenario_ is a source of data which is used to manage uncertainties beyond the
+control of a decision maker. For all practical purposes, models treat scenarios
+as a source of input parameter values. As with other data sources, scenarios
+have a spatial and temporal resolution.
+
+A _Scenario Set_ is a collection of scenarios of the same type.
+When configuring a _SosModel_, free inputs to a model will be associated with
+a _Scenario Set_, deferring the choice of scenario to the definition of the 
+_Model Run_.
+
+### Use Case : Manage Scenario Sets
+#### Actor: Data Guru
+#### Main Success Scenario:
+1. Actor navigates to the data management page
+2. «system» displays list of existing Scenario Sets
+3. Actor creates a new scenario set and gives it a unique name and description
+4. Actor **manages scenarios**
+5. «system» writes changes to «database»
+#### Alternative Flows:
+3 a. Actor edits an existing Scenario Set
+
+  1. Actor selects existing scenario from the list
+  2. Actor amends attributes
+  3. Actor save changes
+  4. «system» write changes to database
+
+3 b. Actor deletes an existing Scenario Set
+
+  1. Actor selects existing scenario from the list
+  2. Actor amends attributes
+  3. Actor save changes
+  4. «system» write changes to database
+
+### Use Case 10: Manage Scenarios
+#### Actor: Modeller
+#### Scenario:
+1. Actor navigates to the data management page
+2. «system» displays list of existing scenarios
+3. Actor creates a new scenario
+4. «system» displays import dialogue
+5. Actor selects a flat file containing value, locational and time data
+6. Actor selects relevant metadata including appropriate spatial and temporal
+   resolutions
+7. «system» reads in data and writes to «database»
+#### Alternative Flows:
+3 a. Actor edits an existing scenario
+
+  1. Actor selects existing scenario from the list
+  2. Actor amends attributes
+  3. Actor save changes
+  4. «system» write changes to database
+
+3 b. Actor deletes an existing scenario
+
+  1. Actor selects existing scenario from the list
+  2. «system» requests confirmation
+  4. «system» write changes to database
+
+[^Top](./use_cases#use-cases)
+
+## Narratives and Narrative Sets
+
+### Use Case : Manage Narrative Sets
+#### Actor: Data Guru
+#### Main Success Scenario:
+1. Actor navigates to the data management page
+2. «system» displays list of existing Narrative Sets
+3. Actor creates a new Narrative Set and gives it a unique name and description
+4. Actor **manages narratives**
+5. «system» writes changes to «database»
+#### Alternative Flows:
+3 a. Actor edits an existing Narrative Set
+
+  1. Actor selects existing Narrative Set from the list
+  2. Actor amends attributes
+  3. Actor save changes
+  4. «system» write changes to database
+
+3 b. Actor deletes an existing Narrative Set
+
+  1. Actor selects existing Narrative Set from the list
+  2. «system» requests delete confirmation
+  4. «system» write changes to database
+
+## Defining Interventions
+
+An Intervention is a possible investment which has a name, a number of
+required attributes, including `capital cost`, `economic_lifetime`, `capacity`
+and `operational_life`; other attributes and `location`, but no build date.
+
+### Use Case: Manage Interventions
+
+#### Primary Actor: Modeller
+#### Main Success Scenario:
+1. Actor navigates to the intervention manager screen
+2. «system» displays list of existing interventions
+4. Actor adds new interventions with required attributes, suggested attributes
+   and/or custom attributes
+5. Actor saves intervention
+5. «system» saves intervention to the «database»
+
+#### Alternative Flows:
+3  a. Import interventions from a yaml file
+
+1. Actor clicks "import interventions" button, dialogue asks Actor to
+select a file, (dialogue filters to *.yaml, *.yml files).
+2. Actor selects one or more yaml files and clicks "import" button.
+Dialogue box closes.
+3. Interventions are imported and appear in intervention list.
+
+3 b. Edit an existing intervention
+
+1. Actor selects the intervention to edit
+2. «system» retrieves intervention from database
+3. Actor makes changes
+4. «system» writes changes to «database»
+
+3 c. Delete an existing intervention
+
+1. Actor selects the intervention to delete
+2. «system» requests confirmation
+4. «system» writes changes to «database»
+
+#### Extentions: 
+3  a. One or more interventions already exist in list
+
+1. «system» displays list of duplicate interventions.
+2. Actor chooses duplicate from the list to retain
+
+
 
 ## Configuring Models
 
@@ -431,24 +573,7 @@ exists in the model run list
 
 [^Top](./use_cases#use-cases)
 
-## Scenarios
 
-A scenario is a source of data which is used to manage uncertainties beyond the
-control of a decision maker. For all practical purposes, models treat scenarios
-as a source of input parameter values. As with other data sources, scenarios
-have a spatial and temporal resolution.
-
-### Use Case 10: Import new scenario data to the scenario database from a flat file
-#### Actor: Modeller
-#### Scenario:
-1. Actor navigates to the data management page
-2. The list of existing scenarios is displayed
-3. Actor clicks the 'import data' button, system displaying an import dialogue
-4. Actor selects a csv file containing value, position and time data
-5. Actor selects relevant metadata including appropriate spatial and temporal
-resolutions
-
-[^Top](./use_cases#use-cases)
 
 ## Decisions
 
@@ -492,52 +617,6 @@ resolutions
 5. Decision Manager 
 
 [^Top](./use_cases#use-cases)
-
-## Defining Interventions
-
-An Intervention is a possible investment which has a name, a number of
-required attributes, including `capital cost`, `economic_lifetime`, `capacity`
-and `operational_life`; other attributes and `location`, but no build date.
-
-### Use Case: Manage Interventions
-
-#### Primary Actor: Modeller
-#### Main Success Scenario:
-1. Actor navigates to the intervention manager screen
-2. «system» displays list of existing interventions
-4. Actor adds new interventions with required attributes, suggested attributes
-   and/or custom attributes
-5. Actor saves intervention
-5. «system» saves intervention to the «database»
-
-#### Alternative Flows:
-3  a. Import interventions from a yaml file
-
-1. Actor clicks "import interventions" button, dialogue asks Actor to
-select a file, (dialogue filters to *.yaml, *.yml files).
-2. Actor selects one or more yaml files and clicks "import" button.
-Dialogue box closes.
-3. Interventions are imported and appear in intervention list.
-
-3 b. Edit an existing intervention
-
-1. Actor selects the intervention to edit
-2. «system» retrieves intervention from database
-3. Actor makes changes
-4. «system» writes changes to «database»
-
-3 c. Delete an existing intervention
-
-1. Actor selects the intervention to delete
-2. «system» requests confirmation
-3. Actor confirms
-4. «system» writes changes to «database»
-
-#### Extentions: 
-3  a. One or more interventions already exist in list
-
-1. «system» displays list of duplicate interventions.
-2. Actor chooses duplicate from the list to retain
 
 
 
