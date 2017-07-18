@@ -45,7 +45,7 @@ directs the system to her wrapper file,
 registers the spatial and temporal resolutions with the gazateer and uploads
 the data.
 She then adds the inputs and outputs, associating each of them with the spatial
-and temporal resolutions uploaded previously. She checks the visual
+and temporal resolutions registered previously. She checks the visual
 representation of her model configuration and notes the one input and two
 outputs detailed on the diagram. Hovering her mouse over, she can view the
 meta-data associated with the input and outputs. She adds some notes to her
@@ -114,7 +114,7 @@ added model configuration
 A SosModel is a collection of simulation models with a requirement for
 data input.
 
-### Usage Narrative: Configuring a water energy resilience model
+### Usage Narrative: Configuring a water energy resilience system of systems model
 
 Chris, Harpreet's colleague, has finished work on the water supply model, and
 has already configured it using the «system». He's now ready to define a new
@@ -145,8 +145,7 @@ model and categorises its source as a scenario input. This will allow him to
 select multiple different scenarios when running this SosModel i.e. defer the
 selection of the input parameters to the definition of the model run. Finally,
 Chris uploads the `electricity demand` scenario data, selects the spatial and
-temporal resolution already uploaded in the gazateer, and connects the data to
-the  energy model input of the same name.
+temporal resolution already uploaded in the gazateer.
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
@@ -220,6 +219,26 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 
 [^Top](./use_cases#use-cases)
 
+## Configure Model Runs
+
+### Usage Narrative: Configuring a Model Run to study energy water resilience
+
+Harpreet and Chris now wish to conduct a number of model runs using their 
+combined energy and water system-of-systems model. They start by defining a
+reference scenario model run. Harpreet navigates to the model run configuration
+page, and observes the empty list of model runs. Clicking on the 'New Model Run'
+button, she enters a description of the model run, and selects the SosModel
+configuration `es_resilience` from a list. A visual graphic representing the
+SosModel pops up showing the inputs `rainfall` and `electricity demand` and the
+outputs `unmet demand`.  The `unmet demand` parameter is automatically  linked 
+to a `results` node. The `rainfall` and `electricity demand` are unlinked.
+Harpreet selects the rainfall sub-category of climate scenario `central case` 
+from a series of drop down menus, and `rainfall` appears as a data source on
+the visualisation. She drags a link between the two `rainfall` nodes to link
+them, accepting the default area-weighting for spatio-temporal conversion.
+She then selects the `electricity demand` data source from the `New Data Source`
+menu and links that to the `electricity demand` node.
+
 ### Use Case: :white_large_square: Manage Model Runs :ocean:
 #### Description:
 The Model Run collects scenarios, timesteps, narratives, and
@@ -291,6 +310,14 @@ chosen SosModel must be linked to scenario data
 
 ## Run a Model Run
 
+### Usage Narrative: Running a Model Run to study energy water resilience
+
+After finishing the configuration of the model run, Harpreet navigates to the 
+Model Run list, and scans through the list. She filters by model run status, to
+show only runs with the status `Ready`. She selects the model run, and clicks
+`Submit Model Run`. The system responds informing her that the run has been
+submitted to the job queue
+
 ### Use Case 6: :black_large_square: Perform Concurrent Model Run :ocean:
 #### Primary Actor: Modeller
 #### Supporting Actors: Database
@@ -336,6 +363,21 @@ type (planning/rules/optimisation)
 [^Top](./use_cases#use-cases)
 
 ## Analyse Model Results
+
+### Usage Narrative: Analysing Results
+
+Harpreet returns to the Model Run screen and filters on `Successful`
+status. No model run appears, as her run has not yet finished. She removes the
+filter and sorts by `Submission Time` and finds her Model Run at the top of 
+the list. She selects it and tries to click `View Results`, but the button is
+greyed out.
+
+Later, Harpreet returns to the Model Run screen and filters on `Successful`
+status. He model run appears at the top of the list. 
+She selects it and clicks `View Results`. The black results dashboard is 
+displayed with space where a range of useful metrics could be shown. She
+configures the dashboard with a number of useful result widgets, so that she can
+ensure at a glance that the model is performing as it should.
 
 ### Use Case 7: View model run results
 #### Actor: Modeller
