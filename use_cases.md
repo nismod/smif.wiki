@@ -264,8 +264,8 @@ from her version control system.
 - How do we manage simulation model versions from the interface?
 
 ### Use Case 1: :black_large_square: Manage simulation models :ocean:
-#### Actor: Modeller
-#### Level: User goal
+#### Primary Actor: Modeller
+#### Level: User Goal
 #### Description:
 Each of the simulation models needs to be configured so that it
 can be run by *smif*. Models are wrapped using the SectorModel class which
@@ -277,11 +277,12 @@ interval and region registers.
 1. Actor navigates to simulation model configuration interface page
 2. «system» displays a list of existing simulation model configurations
 3. Actor adds a new simulation model configuration
-4. Actor enters unique model name, the path to the model wrapper,
-   and the model configuration directory.
+4. Actor enters unique model name and the path to the model wrapper (to execute
+the model)
 5. «system» displays list of classnames in model wrapper
 6. Actor chooses the classname from list
 7. Actor **Manages Interventions**
+7. Actor **Manages Parameters**
 7. Actor saves simulation model configuration
 8. «system» saves configuration to «database»
 9. «system» returns focus to model configuration interface page now displaying
@@ -315,6 +316,29 @@ added model configuration
 1. Resolve connection problems
 
 [^Top](./use_cases#use-cases)
+
+### Use Case: Manage Parameters
+
+#### Primary Actor: Modeller
+#### Main Success Scenario
+1. Actor view list of model parameters
+2. Actor creates new parameter with a unique (to the simulation model) name, 
+type (input or output), and spatial and temporal resolution
+3. «system» validates changes and writes parameter to «database»
+
+#### Alternative Flows:
+2 a.  Edit an existing parameter
+
+  1. Actor selects a parameter to edit from the list
+  2. Actor amends parameter attributes
+  3. «system» validates changes and writes changes to «database»
+
+2 b.  Delete an existing parameter
+
+  1. Actor selects parameter to delete
+  2. «system» requests confirmation of deletion
+  3. «system» saves changes to «database»
+
 
 ## Configure a System-of-system Model (SosModel)
 
