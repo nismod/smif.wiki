@@ -10,6 +10,7 @@ See - [Actors](./actors#actors) for a list of actors
 - Input data
   - [Scenarios and Scenario Sets](./use_cases#scenarios-and-scenario-sets)
   - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
+  - [Spatio-Temporal Resolution Sets](./use_cases#spatio-temporal-resolution-sets)
 - Configuring individual and collections of models
   - [Defining Interventions](./use_cases#defining-interventions)
   - [Configuring Models](./use_cases#configuring-models)
@@ -173,7 +174,30 @@ To be written
 
 [^Top](./use_cases#use-cases)
 
-## Spatial and Temporal Resolutions
+## Spatio-Temporal Resolution Sets
+
+### Use Case: Manage Resolution Sets
+
+#### Primary Actor: Modeller
+#### Main Success Scenario:
+1. «system» displays list of resolution sets
+2. Actor creates new resolution definition
+3. Actor enters unique name, selects type (temporal or spatial) and enters path 
+   to the data file
+4. «system» validates and writes resolution definition to «database»
+
+#### Alternative Flows:
+2 a.  Edit existing resolution definition
+
+  1. Actor selects existing resolution definition
+  2. Actor edits attributes
+  3. «system» validates and writes changes to «database»
+
+2 b.  Delete existing resolution definition
+
+  1. Actor selects existing resolution definition
+  2. «system» confirms deletion action
+  3. «system» writes changes to «database»
 
 [^Top](./use_cases#use-cases)
 
@@ -288,7 +312,7 @@ the model)
 9. «system» returns focus to model configuration interface page now displaying
 added model configuration
 #### Alternative Flows:
-3. a. Edit an existing simulation model configuration
+3 a. Edit an existing simulation model configuration
 
     1. Actor views the list of model configurations
     2. Actor selects model configuration to edit
@@ -298,7 +322,7 @@ added model configuration
     5. Actor edits the entries and saves changes
     6. «system» saves changes to «database»
 
-3. b. Delete an existing simulation model configuration
+3 b. Delete an existing simulation model configuration
 
     1. Actor views the list of model configurations
     2. Actor selects model configuration to delete
@@ -321,7 +345,7 @@ added model configuration
 
 #### Primary Actor: Modeller
 #### Main Success Scenario
-1. Actor view list of model parameters
+1. «system» displays list of model parameters
 2. Actor creates new parameter with a unique (to the simulation model) name, 
 type (input or output), and spatial and temporal resolution
 3. «system» validates changes and writes parameter to «database»
@@ -338,6 +362,19 @@ type (input or output), and spatial and temporal resolution
   1. Actor selects parameter to delete
   2. «system» requests confirmation of deletion
   3. «system» saves changes to «database»
+
+#### Extensions:
+1 a. No parameters exist yet
+
+  1. «system» prompts Actor to create a new parameter
+
+2 a. Desired spatial or temporal resolution does not exist
+
+  1. Actor **Manages Resolution Sets**
+
+3 a. Parameter fails validation checks
+
+  1. «system» prompts Actor to amend parameter attributes
 
 
 ## Configure a System-of-system Model (SosModel)
