@@ -286,6 +286,11 @@ from her version control system.
 ### Open Questions
 
 - How do we manage simulation model versions from the interface?
+- Should we use a composite type approach, where a SosModel is a model, a
+SectorModel is a model and a SosModel comprises of a collection of models?
+In this situation, a scenario would also be a subclass of Model, with one
+ModelOutput deferring the actual data loaded to runtime (and specified in the
+model run).
 
 ### Use Case 1: :black_large_square: Manage simulation models :ocean:
 #### Primary Actor: Modeller
@@ -314,21 +319,21 @@ added model configuration
 #### Alternative Flows:
 3 a. Edit an existing simulation model configuration
 
-    1. Actor views the list of model configurations
-    2. Actor selects model configuration to edit
-    3. «system» requests configuration data from «database»
-    4. "Edit model configuration" form is displayed with entries for various
-    attributes.
-    5. Actor edits the entries and saves changes
-    6. «system» saves changes to «database»
+  1. Actor views the list of model configurations
+  2. Actor selects model configuration to edit
+  3. «system» requests configuration data from «database»
+  4. "Edit model configuration" form is displayed with entries for various
+  attributes.
+  5. Actor edits the entries and saves changes
+  6. «system» saves changes to «database»
 
 3 b. Delete an existing simulation model configuration
 
-    1. Actor views the list of model configurations
-    2. Actor selects model configuration to delete
-    3. «system» requests confirmation of deletion
-    4. Actor confirms deletion
-    5. «system» saves changes to «database»
+  1. Actor views the list of model configurations
+  2. Actor selects model configuration to delete
+  3. «system» requests confirmation of deletion
+  4. Actor confirms deletion
+  5. «system» saves changes to «database»
 
 #### Extensions:
 2  a. No model configurations exist
@@ -531,6 +536,7 @@ Actor chooses to create a new model run
 4. For all inputs to the SosModel which do not match to a data source
    (either an external data source or another model output), «system» displays
    a warning
+6. For each NarrativeSet, Actor chooses a narrative
 5. For each input parameter: Actor **provides data for input parameter**
 6. Actor saves the model run configuration
 7. «system» saves new configuration to the «database»
@@ -568,7 +574,8 @@ chosen SosModel must be linked to scenario data
 #### Primary Actor: Modeller
 #### Main Success Scenario:
 1. Actor chooses to add scenario data for the input parameter.
-4. «system» displays list of available scenarios
+4. «system» displays list of available scenarios within the scenario set
+   defined wihtin the sector model definition.
 5. Actor selects one of the scenarios
 #### Extensions:
 4. No scenarios have been defined
