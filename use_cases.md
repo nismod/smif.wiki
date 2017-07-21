@@ -709,6 +709,37 @@ exists in the model run list
 
 ## Decisions
 
+### User Narrative
+
+Jenny sets up her model-run with an optimisation algorithm which
+chooses decisions according to the criteria of least cost. She sets
+the model running. The algorithm runs a number of iterations
+until it arrives at the lowest cost. 
+
+In each iteration, the algorithm selects for each timestep in the planning
+window, a number of interventions from the list of available interventions and
+runs the simulation on the SosModel. If the planning window is shorter than the
+model horizon, the algorithm moves the start of the planning window to the next 
+year and continues until the whole model horizon has been covered.
+
+After each run of the SosModel, the algorithm now receives results of the 
+simulation and assesses whether it should continue exploring the decision space 
+or exploit the current best available decision.
+
+Jenny views the progress of the algorithm via the logs, which detail the time,
+interventions and model results for each iteration and timestep the algorithm
+visited.
+
+Once the algorithm terminates, it returns the sequence of interventions in
+each timestep that meet the objective function and constraints.
+
+### Use Case: Time Horizon
+
+#### Extensions
+TH is set to same as MH
+  Decisions are taken in each year
+
+
 ### Use Case 11: Define a pre-specified planning strategy
 #### Precondition: 
 #### Actor: Modeller
