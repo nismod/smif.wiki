@@ -709,7 +709,27 @@ exists in the model run list
 
 ## Decisions
 
-### User Narrative
+### User Narrative: Rule-Based Approach
+
+Derek defines a series of business rules in the rule-based decision layer
+which represent how the solid waste sector performs its regulatory duties. He
+does this by linking the value of model outputs with conditions and defining 
+actions to be taken when those conditions are not met.
+
+He starts up the model run. The model runner configures the decision manager 
+with the rule-based algorithm. The algorithm compiles the rules, runs the 
+SosModel simulation (which includes the solid waste model) 
+for the first time period in a first itertaion. A high 'emissions' model output 
+causes one of the conditions to fail, and this causes one of a set of 
+interventions to be chosen as the action. The algorithm reruns and the 
+algorithm corrects the path of the model according to the rules defined. Once
+all conditions are met, the model completes successfully, and the sequence of
+decisions is returned.
+
+While the model is running, Derek observes the log which details the actions 
+which are triggered by the model outputs and the performance of the model.
+
+### User Narrative: Optimisation
 
 Jenny sets up her model-run with an optimisation algorithm which
 chooses decisions according to the criteria of least cost. She sets
