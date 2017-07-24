@@ -609,23 +609,33 @@ submitted to the job queue
 3  a.  Model run fails
 3  b.  Model is infeasible (optimisation)
 
-### Use Case: :nut_and_bolt: Deploy Model Run :fish:
+### Use Case: :nut_and_bolt: Deploy Model Run :dove:
 
 #### Description:
 
-- PlanningHorizon is a parameter of the Model Run
+- PlanningHorizon is a parameter of the ModelRun
 - Behaviour of Decision Manager is a function of PlanningHorizon and DecisionModule
 type (planning/rules/optimisation)
 
-#### Primary Actor: Model Runner
-#### Supporting Actors:
-### Main Success Scenario:
-1. Actor **Initialise Model Run**
-2. Actor Requests Decisions
-3. Decision Manager **Makes Decisions**
-4. Actor **Runs simulation with decisions**
-5. Actor **Persists results**
+#### Primary Actor: ModelRun
+#### Supporting Actors: ModelRunner
+#### Main Success Scenario:
+1. Actor builds SosModel object adding SectorModels and Dependencies
+2. Actor creates instance of ModelRunner and passes SosModel object to ModelRunner
+2. ModelRunner **Runs the Model** and returns results
+3. «system» saves results to database
 
+### Use Case: :nut_and_bolt: Run a SosModel :ocean:
+#### Primary Actor: ModelRunner
+#### Main Success Scenario:
+1. Actor receives the run order from ModelRun along with SosModel,
+   ModelHorizon, DecisionManager, Scenario, and Narrative objects.
+2. For each year in the ModelHorizon: 
+3. Actor asks DecisionManager for decision information
+4. DecisionManager responds with a list of Decisions
+5. Actor passes scenario data reference to SosModel and asks SosModel to 
+   initialise itself
+5. Actor passes the decision to the SosModel and runs a simulation
 
 ### Use Case: :nut_and_bolt:  Request Decisions :fish:
 
@@ -719,12 +729,12 @@ actions to be taken when those conditions are not met.
 He starts up the model run. The model runner configures the decision manager 
 with the rule-based algorithm. The algorithm compiles the rules, runs the 
 SosModel simulation (which includes the solid waste model) 
-for the first time period in a first itertaion. A high 'emissions' model output 
-causes one of the conditions to fail, and this causes one of a set of 
-interventions to be chosen as the action. The algorithm reruns and the 
-algorithm corrects the path of the model according to the rules defined. Once
-all conditions are met, the model completes successfully, and the sequence of
-decisions is returned.
+for the first time period in a first iteration. A high 'emissions' model output 
+causes one of the rule conditions to fail, and the algorithm chooses one 
+intervetion from a set of interventions as the action. 
+The algorithm reruns for a second iteration and the new action corrects the 
+path of the model. Now all the conditions are met, the model completes 
+successfully, and the sequence of decisions is returned to the model runner.
 
 While the model is running, Derek observes the log which details the actions 
 which are triggered by the model outputs and the performance of the model.
@@ -732,15 +742,14 @@ which are triggered by the model outputs and the performance of the model.
 ### User Narrative: Optimisation
 
 Jenny sets up her model-run with an optimisation algorithm which
-chooses decisions according to the criteria of least cost. She sets
-the model running. The algorithm runs a number of iterations
-until it arrives at the lowest cost. 
+chooses decisions according to the criteria of least cost. The planning window
+is set to the default value, which is the same length as the model horizon. 
+She sets the model running. The algorithm runs a number of iterations until it 
+arrives at the lowest cost. 
 
-In each iteration, the algorithm selects for each timestep in the planning
-window, a number of interventions from the list of available interventions and
-runs the simulation on the SosModel. If the planning window is shorter than the
-model horizon, the algorithm moves the start of the planning window to the next 
-year and continues until the whole model horizon has been covered.
+In each iteration, the algorithm selects, for each timestep in the horizon, 
+a number of interventions from the list of available interventions and
+runs the simulation on the SosModel.
 
 After each run of the SosModel, the algorithm now receives results of the 
 simulation and assesses whether it should continue exploring the decision space 
@@ -753,11 +762,43 @@ visited.
 Once the algorithm terminates, it returns the sequence of interventions in
 each timestep that meet the objective function and constraints.
 
-### Use Case: Time Horizon
+### Use Narrative: Optimisation with Myopic Planning
+
+Jenny modifies her optimisation algorithm to try to represent the short-term
+decision horizon in the water supply sector. She sets the planning window to
+10 years, meaning that in each timestep, the algorithm only looks 10 years ahead
+when assessing whether the current decision is optimal, all other information
+is disregarded. This results in the creation of a sub-problem with a horizon of
+10 years rather than the entire model horizon. The algorithm iterates over this
+sub-problem until it finds an optimal solution, fixes the decisions in the 
+initial timestep, and then moves to the next timestep whereupon the process
+begins again.
+
+
+### Use Case: Planning Window
+
+#### Description
+
+The set of Planning Views is a deterministic function of the model horizon and
+the planning window.
+
+If the planning window is shorter than the model horizon, on each iteration,
+the algorithm moves the start of the planning window to the next timestep and 
+continues until the whole model horizon has been covered. The system state 
+is copied from the end of the previous timestep.
+
+An iteration is a single pass through the timesteps in a planning view.
 
 #### Extensions
-TH is set to same as MH
-  Decisions are taken in each year
+Planning Window is set to same as Model Horizon
+  In each timestep, decisions are chosen for the current timestep, and then
+  each timestep in the model horizon is performed to assess performance.
+  Algorithm then moves to the next timestep.
+Planning Window is set to 1 timestep
+  In each timestep in the Model Horizon, decisions are made for the current 
+  timestep only and iterations
+
+
 
 
 ### Use Case 11: Define a pre-specified planning strategy
