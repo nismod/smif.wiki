@@ -346,14 +346,33 @@ added model configuration
 
 [^Top](./use_cases#use-cases)
 
-### Use Case: Manage Parameters
+### Usage Narrative
+
+Gerald wishes to expose several of the energy demand model parameters to those who will use his model. There are two key model parameters he wishes to add today, `smart meter energy savings` and `technology uptake` which needs to be specified for each end-use and technology.
+
+Gerald logs onto the system and navigates to the energy demand model configuration. He navigates to the model parameter list, and adds a new parameter.
+
+The first parameter, `smart meter energy savings` is a floating point number, with a suggested range from the literature of between 3%-10%. He adds the unique name `smart meter energy savings`, a helpful description of what this parameter does, the type (`float`), an absolute range [0, 1] and a suggested range [0.03-0.1], a default value of 0.03 and % for the units attribute.
+
+Gerald adds another new parameter with the name `technology uptake %%tech%% %%end-use%%`.  First, Gerald defines the two dimensions over which the technology uptake parameter will be expanded.  He adds the set `tech` contains a list of three technologies `[washing machine, dishwasher, incandescent lighting, LED lighting]` and the set `end-use` contains `[wet, lighting]` to the parameter configuration. He then appends the default values of the parameter attributes to the parameter, including `range: [0, 1]`, `type: float`, `description: "Technology uptake for %%tech%% for end-use %%end-use%%"`.  After saving the parameters are visible for each of the tech and end-use combinations e.g.
+```
+name: technology uptake washing machine wet
+range: [0, 1]
+type: float
+description: "Technology uptake for washing machine for end-use wet"
+```
+
+
+[^Top](./use_cases#use-cases)
+
+### Use Case: Manage Parameter Configurations
 
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
-2. Actor creates new parameter with a unique (to the simulation model) name, 
-type (input or output), and spatial and temporal resolution
-3. «system» validates changes and writes parameter to «database»
+2. Actor creates new parameter configuration with a unique (to the simulation model) name, description, default value, range, 
+suggested range, dimension, type (float, int, bool), 
+3. «system» validates changes and writes parameter configuration to «database»
 
 #### Alternative Flows:
 2 a.  Edit an existing parameter
@@ -373,11 +392,7 @@ type (input or output), and spatial and temporal resolution
 
   1. «system» prompts Actor to create a new parameter
 
-2 a. Desired spatial or temporal resolution does not exist
-
-  1. Actor **Manages Resolution Sets**
-
-3 a. Parameter fails validation checks
+2 a. Parameter fails validation checks
 
   1. «system» prompts Actor to amend parameter attributes
 
@@ -779,24 +794,39 @@ begins again.
 
 #### Description
 
+Interventions are chosen in each timestep in a Planning View. Interventions are
+only persisted for the first timestep in the Planning View.
+
 The set of Planning Views is a deterministic function of the model horizon and
-the planning window.
+the planning window. If the planning window does not cover the model horizon, 
+on each iteration, the algorithm moves to the PlanningView which begins with 
+the next timestep and continues until the whole model horizon has been covered. 
+The system state is copied from the end of the previous timestep.
 
-If the planning window is shorter than the model horizon, on each iteration,
-the algorithm moves the start of the planning window to the next timestep and 
-continues until the whole model horizon has been covered. The system state 
-is copied from the end of the previous timestep.
+An Iteration is a single pass through the timesteps in a planning view.
 
-An iteration is a single pass through the timesteps in a planning view.
+#### PreCondition:
+Modeller sets PlanningWindow parameter to 1
+
+#### Main Success Scenario
+1. ModelRunner requests PlanningView for SosModel configuration
+3. PlanningView returns decision epochs (set of timesteps for which to make
+decisions) for first year
+3. ModelRunner creates new Iteration with current year and planning view.
+4. ModelRunner sends iteration to decision manager with a request for decisions.
+5. Decision Manager adds decisions to Iteration.
+6. ModelRunner performs Iteration by sending decisions to SosModel with
+simulate command.
+7. SosModel sends ModelRunner results.
+8. ModelRunner attaches results to Iteration
 
 #### Extensions
-Planning Window is set to same as Model Horizon
-  In each timestep, decisions are chosen for the current timestep, and then
-  each timestep in the model horizon is performed to assess performance.
+1 a. Planning Window is 1 < x < ModelHorizon 
+  1. In each timestep, decisions are chosen for the current timestep, and then
+  each timestep in the PlanningView is performed to assess performance.
   Algorithm then moves to the next timestep.
-Planning Window is set to 1 timestep
-  In each timestep in the Model Horizon, decisions are made for the current 
-  timestep only and iterations
+1 b. Planning Window is set to 0 (don't use window)
+  1. ModelRunner runs over all timesteps in the model horizon
 
 
 
