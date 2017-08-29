@@ -311,7 +311,7 @@ the model)
 5. «system» displays list of classnames in model wrapper
 6. Actor chooses the classname from list
 7. Actor **Manages Interventions**
-7. Actor **Manages Parameters**
+7. Actor **Manages Parameter Configurations**
 7. Actor saves simulation model configuration
 8. «system» saves configuration to «database»
 9. «system» returns focus to model configuration interface page now displaying
@@ -346,7 +346,7 @@ added model configuration
 
 [^Top](./use_cases#use-cases)
 
-### Usage Narrative
+### Usage Narrative: Adding Model Parameter Configurations
 
 Gerald wishes to expose several of the energy demand model parameters to those who will use his model. There are two key model parameters he wishes to add today, `smart meter energy savings` and `technology uptake` which needs to be specified for each end-use and technology.
 
@@ -370,8 +370,9 @@ description: "Technology uptake for washing machine for end-use wet"
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
-2. Actor creates new parameter configuration with a unique (to the simulation model) name, description, default value, range, 
-suggested range, dimension, type (float, int, bool), 
+2. Actor creates new parameter configuration with a unique 
+(to the simulation model) name, plus attributes including description, 
+default value, range, suggested range, dimension, type (float, int, bool), 
 3. «system» validates changes and writes parameter configuration to «database»
 
 #### Alternative Flows:
@@ -390,9 +391,9 @@ suggested range, dimension, type (float, int, bool),
 #### Extensions:
 1 a. No parameters exist yet
 
-  1. «system» prompts Actor to create a new parameter
+  1. «system» prompts Actor to create a new parameter configuration
 
-2 a. Parameter fails validation checks
+2 a. Parameter fails validation checks e.g. default value not in range
 
   1. «system» prompts Actor to amend parameter attributes
 
