@@ -57,7 +57,7 @@ See - [Actors](./actors#actors) for a list of actors
 
 A _Scenario_ is a source of data which is used to manage uncertainties beyond 
 the control of a decision maker. For all practical purposes, models treat 
-scenarios as a source of input parameter values. As with other data sources, 
+scenarios as a source of model input values. As with other data sources, 
 scenarios have a spatial and temporal resolution.
 
 A _Scenario Set_ is a collection of scenarios of the same type.
@@ -434,7 +434,7 @@ input to the energy model, `electricity demand`, and categorises its source as
 a scenario input. Then, he selects the `rainfall` input to the water supply
 model and categorises its source as a scenario input. This will allow him to
 select multiple different scenarios when running this SosModel i.e. defer the
-selection of the input parameters to the definition of the model run. 
+selection of the model inputs to the definition of the model run. 
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
@@ -552,7 +552,7 @@ Actor chooses to create a new model run
    (either an external data source or another model output), «system» displays
    a warning
 6. For each NarrativeSet, Actor chooses a narrative
-5. For each input parameter: Actor **provides data for input parameter**
+5. For each model input: Actor **provides data for model input**
 6. Actor saves the model run configuration
 7. «system» saves new configuration to the «database»
 8. «system» adds displays configuration name and summary metadata in the
@@ -582,13 +582,13 @@ duplicate an existing model run
 
 2  d. Edit an existing Model Run. Only non-running
 
-### Use Case: :white_large_square: Provide data for input parameter :ocean:
+### Use Case: :white_large_square: Provide data for model input :ocean:
 #### Scope:
-Within a Model Run definition, any free-hanging input parameters in the
+Within a Model Run definition, any free-hanging model inputs in the
 chosen SosModel must be linked to scenario data
 #### Primary Actor: Modeller
 #### Main Success Scenario:
-1. Actor chooses to add scenario data for the input parameter.
+1. Actor chooses to add scenario data for the model input.
 4. «system» displays list of available scenarios within the scenario set
    defined wihtin the sector model definition.
 5. Actor selects one of the scenarios
