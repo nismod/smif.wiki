@@ -32,7 +32,7 @@ See - [Actors](./actors#actors) for a list of actors
 #### Level: Enterprise
 #### Main Success Scenario:
 1. Actor **manages data**
-1. Actor **manages infrastructure simulation models**
+1. Actor **manages infrastructure sector models**
 2. Actor **manages system-of-systems models**
 3. Actor **manages model runs**
 4. Some time later, Actor **performs a model run**
@@ -215,7 +215,7 @@ An Intervention is a possible action which has a name, a number of
 required attributes, including `capital cost`, `economic_lifetime`, `capacity`
 and `operational_life`, other attributes and `location`, but no build date.
 
-Interventions are intrinsically linked to simulation models in that they 
+Interventions are intrinsically linked to sector models in that they 
 correspond to one, and only one simulation model.
 
 Interventions are collected into a package so that the 
@@ -300,11 +300,11 @@ In this situation, a scenario would also be a subclass of Model, with one
 ModelOutput deferring the actual data loaded to runtime (and specified in the
 model run).
 
-### Use Case 10: :black_large_square: Manage simulation models :ocean:
+### Use Case 10: :black_large_square: Manage sector models :ocean:
 #### Primary Actor: Modeller
 #### Level: User Goal
 #### Description:
-Each of the simulation models needs to be configured so that it
+Each of the sector models needs to be configured so that it
 can be run by *smif*. Models are wrapped using the SectorModel class which
 exposes `initialise` and `simulate` methods.
 Models have input and output parameters,
@@ -456,21 +456,21 @@ default value, range, suggested range, dimension, type (float, int, bool),
 
 ## Configure a System-of-system Model (SosModel)
 
-A SosModel is a collection of simulation models with a requirement for
+A SosModel is a collection of sector models with a requirement for
 data input.
 
 ### Usage Narrative: Configuring a water energy resilience system of systems model
 
 Chris, Harpreet's colleague, has finished work on the water supply model, and
 has already configured it using the «system». He's now ready to define a new
-system-of-systems model (SosModel), which will couple the two simulation models
+system-of-systems model (SosModel), which will couple the two sector models
 together.
 
 Chris logs into the «system» and selects the `water-energy-resilience` project.
 He navigates to the SosModel configuration page and follows the instructions
 shown as this is the first time he's configured a SosModel. The instructions
 direct him to create a new SosModel configuration. Presented with a list
-of previously defined simulation models, he selects the energy model which was
+of previously defined sector models, he selects the energy model which was
 configured by his colleague Harpreet called `es_resilience`. He reviews the
 notes and description associated with the energy model and scans them for any
 particular issues Harpreet identified.
@@ -502,17 +502,17 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 2. «system» shows list of existing SosModel configurations
 3. Actor creates a new SosModel
 4. «system» displays a list of available simulation model configurations
-5. Actor selects one or more simulation models from list
-6. Actor **manages simulation models** as required
+5. Actor selects one or more sector models from list
+6. Actor **manages sector models** as required
 7. «system» provides list of the aggregate model inputs required and the model
-   outputs produced by the collection of simulation models
+   outputs produced by the collection of sector models
 8. Actor links the inputs and outputs between pairs of models, where relevant,
    to define the data dependencies between the models
 9. Actor defines custom spatio-temporal conversion functions along each of the
    dependencies, or accepts the default assumption of area weighting
 10. «system» computes the running order of the models suggested by the graph
    of dependencies and indicates where iteration will be necessary
-11. When happy with the collection of simulation models in the SosModel, the
+11. When happy with the collection of sector models in the SosModel, the
    defined dependencies, the running order, and the remaining inputs
    and outputs, the Actor saves the configuration
 12. «system» validates SosModel configuration

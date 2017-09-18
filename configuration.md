@@ -103,7 +103,7 @@ Strictly speaking, only the definition of scenario sets are required for configu
 ## Model-specific project configuration
 
 From the main project page, the GUI should allow users to CRUD:
-- [sector models]()
+- [sector models](./use_cases#use-case-10-black_large_square-manage-sector-models-ocean)
 - [sos models](./use_cases#use-case-12-black_large_square-manage-sosmodels-ocean)
 - [model runs](./use_cases#use-case-13-white_large_square-manage-model-runs-ocean)
 
