@@ -14,4 +14,24 @@ generic 'researcher' actor
 - Developer - a developer of smif and related functionality (e.g. optimisation algorithms)
 
 ## Secondary Actors
-- Database - stores configuration data, parameter data, scenarios etc.
+
+- SosModel - a collection of Model objects enabling the running of an 
+  inter-dependent system-of-systems model
+- ScenarioModel - the runtime instance of scenario data
+- SectorModel - the runtime instance of a scenario model, knows how to run a
+  wrapped infrastructure simulation model
+- ModelSet - a collection of interdependent models used to resolve the complex
+  graph within a SosModel into its simplest components, and then manage the
+  solution of these
+
+- DecisionManager
+- Strategy - instructions on how to make decisions across SectorModels
+
+- ModelRun - contains a SosModel, narrative, scenario and strategy configuration
+- ModelRunner - schedules, runs and solves a ModelRun
+
+- Project - contains ModelRun, Results, Scenarios, Narratives and Strategies
+
+- DataLayer - the interface between the data store and smif
+- Database - hosted storage configuration data, parameter data, scenarios etc.
+- YamlFile - local storage of configuration data, parameter data, scenarios etc.

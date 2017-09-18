@@ -4,7 +4,7 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Contents
 
-- Summary
+- High-level Summary
   - [Run Analysis](./use_cases#run)
   - [Setup Data](./use_cases#data)
 - Input data
@@ -26,7 +26,7 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Run
 
-### Use Case 1: :house: Run an Analysis :cloud:
+### Use Case 1 : :house: Run an Analysis :cloud:
 
 #### Primary Actor: Modeller
 #### Level: Enterprise
@@ -42,7 +42,7 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Data
 
-### Use Case: :black_large_square: Manage Data :cloud:
+### Use Case 2: :black_large_square: Manage Data :cloud:
 #### Primary Actor: Modeller
 #### Level: System
 #### Main Success Scenario:
@@ -65,7 +65,7 @@ When configuring a _SosModel_, free inputs to a model will be associated with
 a _Scenario Set_, deferring the choice of scenario to the definition of the 
 _Model Run_.
 
-### Usage Narrative:
+### Usage Narrative: Adding a new scenario
 
 Chris uploads the `electricity demand` scenario data using the scenario manager.
 He first defines a new scenario set called `Demand Scenarios`, then adds the
@@ -73,7 +73,7 @@ He first defines a new scenario set called `Demand Scenarios`, then adds the
 flat file. He then selects the spatial and temporal resolution already uploaded 
 in the gazateer to associate with the `central electricity demand scenario`.
 
-### Use Case : Manage Scenario Sets
+### Use Case 3: Manage Scenario Sets
 #### Actor: Data Guru
 #### Main Success Scenario:
 1. Actor navigates to the data management page
@@ -96,7 +96,7 @@ in the gazateer to associate with the `central electricity demand scenario`.
   3. Actor save changes
   4. «system» write changes to database
 
-### Use Case 10: Manage Scenarios
+### Use Case 4: Manage Scenarios
 #### Actor: Modeller
 #### Scenario:
 1. «system» displays list of existing scenarios
@@ -124,13 +124,18 @@ in the gazateer to associate with the `central electricity demand scenario`.
 
 ## Narratives and Narrative Sets
 
-### Use Case : Manage Narrative Sets
+Narrative Sets hold a collection of one category of narrative policy files.
+Narrative policy file contain instructions which operate on either interventions
+or parameters.
+
+### Use Case 5: Manage Narrative Sets
 #### Actor: Data Guru
 #### Main Success Scenario:
 1. Actor navigates to the data management page
-2. «system» displays list of existing Narrative Sets
+2. «system» displays list of existing Narrative Sets ('Governance', 'Technology')
 3. Actor creates a new Narrative Set and gives it a unique name and description
-4. Actor **manages narratives**
+   (e.g. 'Technology')
+4. Actor **Manage Narrative Files**
 5. «system» writes changes to «database»
 #### Alternative Flows:
 3 a. Actor edits an existing Narrative Set
@@ -146,12 +151,12 @@ in the gazateer to associate with the `central electricity demand scenario`.
   2. «system» requests delete confirmation
   4. «system» write changes to database
 
-### Use Case: Manage Narratives
+### Use Case 6: Manage Narratives
 #### Actor: Modeller
-#### Scenario:
+#### Main Success Scenario:
 1. «system» displays list of existing narratives
 2. Actor creates a new narrative
-3. Actor **configures narrative**
+3. Actor **Configure Narrative Files**
 4. «system» writes to «database»
 #### Alternative Flows:
 3 a. Actor edits an existing narrative
@@ -167,16 +172,19 @@ in the gazateer to associate with the `central electricity demand scenario`.
   2. «system» requests confirmation
   4. «system» write changes to database
 
-### Use Case: Configure Narrative
+### Use Case 7: Configure Narrative Files
 #### Actor: Modeller
-#### Scenario:
-To be written
+#### Main Success Scenario:
+  1. «system» displays existing narrative files
+  2. Actor creates a new narrative file
+  3. Actor enters names and new values for parameters, intervention attributes,
+     and strategies by model name
 
 [^Top](./use_cases#use-cases)
 
 ## Spatio-Temporal Resolution Sets
 
-### Use Case: Manage Resolution Sets
+### Use Case 8: Manage Resolution Sets
 
 #### Primary Actor: Modeller
 #### Main Success Scenario:
@@ -210,12 +218,12 @@ and `operational_life`, other attributes and `location`, but no build date.
 Interventions are intrinsically linked to simulation models in that they 
 correspond to one, and only one simulation model.
 
-Interventions are collected into a package within a _SoSModel_ so that the 
+Interventions are collected into a package so that the 
 _Decision Manager_ can choose which to perform, where and when. 
-The _Intervention_ is the smallest divisible unit of a decision within the
+An _Intervention_ is the smallest divisible unit of a decision within the
 framework.
 
-### Use Case: Manage Interventions
+### Use Case 9: Manage Interventions
 
 #### Primary Actor: Modeller
 #### Main Success Scenario:
@@ -292,7 +300,7 @@ In this situation, a scenario would also be a subclass of Model, with one
 ModelOutput deferring the actual data loaded to runtime (and specified in the
 model run).
 
-### Use Case 1: :black_large_square: Manage simulation models :ocean:
+### Use Case 10: :black_large_square: Manage simulation models :ocean:
 #### Primary Actor: Modeller
 #### Level: User Goal
 #### Description:
@@ -346,6 +354,55 @@ added model configuration
 
 [^Top](./use_cases#use-cases)
 
+## Wrapping a Simulation Model
+
+### Use Case: ⬜️ Implement Before_Run Method 🌊
+
+#### Primary Actor: Modeller
+#### Supporting Actors: ScenarioModel
+#### Main Success Scenario:
+
+### Use Case: ⬜️ Implement Initialise Method 🌊
+
+#### Primary Actor: Modeller
+#### Supporting Actors: ScenarioModel
+#### Main Success Scenario:
+
+### Use Case: ⬜️ Implement Simulation Method 🌊
+The modeller implements the simulation method of the ScenarioModel class so that
+the wrapped simulation model can be run by smif. The implementation must receive
+parameter and scenario data passed into it for each timestep, and return results
+from the simulation model.
+#### Primary Actor: Modeller
+#### Supporting Actors: ScenarioModel
+#### Main Success Scenario:
+1.
+5. 
+
+
+### Use Case: 🔩 Request Data :fish:
+At runtime a simulation model needs access to scenario data, 
+simulation parameters, or other data in a different format to that delivered
+by the containing SosModel.
+
+The ScenarioModel should pass requests to the data layer using a friendly API.
+For example:
+```
+smif.data.scenario.get_data('population', [2015], 'all').as_dict()
+smif.data.simulation.get_data('timesteps')
+smif.data.regions.get_data('lad')
+smif.data.intervals.get_data('annual')
+```
+
+#### Primary Actor: Modeller
+#### Supporting Actors: ScenarioModel
+#### Main Success Scenario:
+1. 
+
+[^Top](./use_cases#use-cases)
+
+## Model Parameters
+
 ### Usage Narrative: Adding Model Parameter Configurations
 
 Gerald wishes to expose several of the energy demand model parameters to those who will use his model. There are two key model parameters he wishes to add today, `smart meter energy savings` and `technology uptake` which needs to be specified for each end-use and technology.
@@ -362,10 +419,9 @@ type: float
 description: "Technology uptake for washing machine for end-use wet"
 ```
 
-
 [^Top](./use_cases#use-cases)
 
-### Use Case: Manage Parameter Configurations
+### Use Case 11: Manage Parameter Configurations
 
 #### Primary Actor: Modeller
 #### Main Success Scenario
@@ -439,7 +495,7 @@ selection of the model inputs to the definition of the model run.
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
-### Use Case 3: :black_large_square: Manage SosModels :ocean:
+### Use Case 12: :black_large_square: Manage SosModels :ocean:
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to SosModel configuration
@@ -529,7 +585,7 @@ them, accepting the default area-weighting for spatio-temporal conversion.
 She then selects the `electricity demand` data source from the `New Data Source`
 menu and links that to the `electricity demand` node.
 
-### Use Case: :white_large_square: Manage Model Runs :ocean:
+### Use Case 13: :white_large_square: Manage Model Runs :ocean:
 #### Description:
 The Model Run collects scenarios, timesteps, narratives, and
 system-of-system models into a package which can be deployed and run.
@@ -552,7 +608,8 @@ Actor chooses to create a new model run
 4. For all inputs to the SosModel which do not match to a data source
    (either an external data source or another model output), «system» displays
    a warning
-6. For each NarrativeSet, Actor chooses a narrative
+6. For each NarrativeSet, Actor chooses a Narrative
+6. For each ScenarioSet, Actor choose a Scenario
 5. For each model input: Actor **provides data for model input**
 6. Actor saves the model run configuration
 7. «system» saves new configuration to the «database»
@@ -638,27 +695,38 @@ type (planning/rules/optimisation)
 #### Main Success Scenario:
 1. Actor builds SosModel object adding SectorModels and Dependencies
 2. Actor creates instance of ModelRunner and passes SosModel object to ModelRunner
-2. ModelRunner **Runs the Model** and returns results
-3. «system» saves results to database
+3. ModelRunner **Run the SosModel** and returns results
+4. «system» saves results to database
 
-### Use Case: :nut_and_bolt: Run a SosModel :ocean:
+### Use Case: :nut_and_bolt: Run the SosModel :ocean:
 #### Primary Actor: ModelRunner
 #### Main Success Scenario:
 1. Actor receives the run order from ModelRun along with SosModel,
-   ModelHorizon, DecisionManager, Scenario, and Narrative objects.
+   ModelHorizon, DecisionManager, Scenario and Narrative objects.
 2. For each year in the ModelHorizon: 
-3. Actor asks DecisionManager for decision information
-4. DecisionManager responds with a list of Decisions
-5. Actor passes scenario data reference to SosModel and asks SosModel to 
-   initialise itself
-5. Actor passes the decision to the SosModel and runs a simulation
+3. Actor **requests decisions**
+5. Actor **compiles data** and **pass in parameter data** to SosModel 
+   and asks SosModel to initialise itself
+6. Actor passes the decision to the SosModel and runs a simulation
 
 ### Use Case: :nut_and_bolt:  Request Decisions :fish:
 
 #### Primary Actor: Model Runner
-#### Supporting Actors:
+#### Supporting Actors: Decision Manager
 ### Main Success Scenario:
-1. 
+1. Actor requests decisions from DecisionManager
+2. ...
+3. DecisionManager returns list of decisions
+
+### Use Case: 🔩 Compile Data :fish:
+
+#### Primary Actor: ModelRunner
+#### Supporting Actors: ParameterList, ScenarioList, SosModel, ScenarioModel
+#### Main Success Scenario:
+1. Actor builds data dictionary from global and model parameter configurations
+2. Actor looks up narrative policy files attached to ModelRun and overrides 
+   values in data dictionary with new values
+
 
 
 
