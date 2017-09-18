@@ -530,10 +530,7 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 6. Actor **manages sector models** as required
 7. «system» provides list of the aggregate model inputs required and the model
    outputs produced by the collection of sector models
-8. Actor links the inputs and outputs between pairs of models, where relevant,
-   to define the data dependencies between the models
-9. Actor defines custom spatio-temporal conversion functions along each of the
-   dependencies, or accepts the default assumption of area weighting
+8. Actor **manages dependencies**
 10. «system» computes the running order of the models suggested by the graph
    of dependencies and indicates where iteration will be necessary
 11. When happy with the collection of sector models in the SosModel, the
@@ -588,6 +585,14 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 
 
 [^Top](./use_cases#use-cases)
+
+### Use Case: Manage Dependencies
+
+#### Main Success Scenario:
+
+0. «system» displays lists of model outputs and inputs and spatio-temporal resolutions for current SosModel
+1. Actor adds dependency by choosing a pair of inputs and outputs between two models
+2. Actor defines custom spatio-temporal conversion functions along each of the dependencies, or accepts the default assumption of area weighting
 
 ## Configure Model Runs
 

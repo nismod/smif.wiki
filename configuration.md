@@ -33,6 +33,8 @@ The project folder structure should look something like this:
       # Keys: name, capital_cost, lifetime, capacity, location, custom attributes
       energy_demand.yml
     /narratives
+      energy_demand_high_tech.yml
+      central_planning.yml
     /regions
       lad.shp
     /scenarios
@@ -47,41 +49,53 @@ The `project.yml` file contains all metadata and a record of the contents of the
 
 An example of a fully populated `project.yml` file:
 ```yaml
+project_name: "NISMOD v2.0"
 scenario_sets:
 - name: population
-  description: The annual change in UK population
+  description: 'The annual change in UK population'
 narrative_sets:
 - name: technology
-  description: Defines the rate and nature of technological change
+  description: 'Defines the rate and nature of technological change'
 - name: governance
-  description: Defines the nature of governance and influence upon decisions
+  description: 'Defines the nature of governance and influence upon decisions'
 region_sets:
 - name: lad
-  description: Local authority districts for the UK
+  description: 'Local authority districts for the UK'
   filename: lad.csv
 interval_sets:
 - name: hourly
-  description: The 8760 hours in the year named by hour
+  description: 'The 8760 hours in the year named by hour'
   filename: hourly.csv
 - name: annual
-  description: One annual timestep, used for aggregate yearly data
+  description: 'One annual timestep, used for aggregate yearly data'
   filename: annual.csv
 units: user_units.txt # Pint config file
 scenario_data:
-- name: High Population (ONS)
-  description: The High ONS Forecast for UK population out to 2050
+- name: 'High Population (ONS)'
+  description: 'The High ONS Forecast for UK population out to 2050'
   filename: population_high.csv
   scenario_set: population
+  parameter: population_count # Enables one or more outputs to be defined per scenario e.g. counts, density, floor area, household numbers, etc.
   spatial_resolution: lad
   temporal_resolution: annual
   units: people
-- name: Low Population (ONS)
-  description: The Low ONS Forecast for UK population out to 2050
+- name: 'Low Population (ONS)'
+  description: 'The Low ONS Forecast for UK population out to 2050'
   filename: population_low.csv
   scenario_set: population
+  parameter: population_count 
   spatial_resolution: lad
   temporal_resolution: annual
   units: people
+narrative_data:
+- name: 'Energy Demand - High Tech'
+  description: 'High penetration of SMART technology on the demand side'
+  filename: energy_demand_high_tech.yml
+  narrative_set: technology
+- name: 'Central Planning'
+  description: 'Stronger role for central government in planning and regulation, less emphasis on market-based solutions'
+  filename: central_planning.yml
+  narrative_set: governance
 ```
 Note that the contents of the `project.yml` file is mainly to contain meta data which describes the contents of the data folder.
 
@@ -110,9 +124,13 @@ Strictly speaking, only the definition of scenario sets are required for configu
 ## Model-specific project configuration
 
 From the main project page, the GUI should allow users to CRUD:
-- [sector models](./use_cases#use-case-10-black_large_square-manage-sector-models-ocean)
-- [sos models](./use_cases#use-case-12-black_large_square-manage-sosmodels-ocean)
-- [model runs](./use_cases#use-case-13-white_large_square-manage-model-runs-ocean)
+1. [sector models](./use_cases#use-case-10-black_large_square-manage-sector-models-ocean)
+2. [sos models](./use_cases#use-case-12-black_large_square-manage-sosmodels-ocean)
+3. [model runs](./use_cases#use-case-13-white_large_square-manage-model-runs-ocean)
+
+Creation of SosModels can only proceed after one or more sector models have been (fully) defined.
+
+Creation of Model Runs can only proceed once one or more SosModels have been defined. 
 
 ## Managing Sector Model Configuration
 
@@ -120,18 +138,20 @@ The process of adding a sector model follows the order shown below:
 - model name
 - path wrapper
 - class name
-- [manage inputs and outputs](./use_cases#use-case-15-manage-inputsoutputs)
-- [manage parameters](./use_cases#use-case-11-manage-parameter-configurations)
-- [define interventions](./use_cases#use-case-9-manage-interventions)
-- initial conditions ()
-- system (historical interventions)
+- [manage inputs and outputs](./use_cases#use-case-15-manage-inputsoutputs)\*
+- [manage parameters](./use_cases#use-case-11-manage-parameter-configurations)\*
+- [define interventions](./use_cases#use-case-9-manage-interventions)\*
+  - initial conditions ()\*
+  - system (historical interventions)\*
+
+Asterixed tasks are optional and can be completed later. The system should visually warn the user if these elements are empty.
 
 The addition of a sector model should create the file e.g. `energy_demand.yml` in the `/config/sector_models/` folder.
 
 An example sector model configurationfile:
 ```yaml
 name: energy_demand
-description: Computes the energy demand of the UK population for each timestep
+description: 'Computes the energy demand of the UK population for each timestep'
 path: ../../models/energy_demand/run.py
 classname: EnergyDemandWrapper
 inputs:
@@ -146,7 +166,7 @@ outputs:
   units: GWh
 parameters:
 - name: assump_diff_floorarea_pp
-  description: Difference in floor area per person in end year compared to base year
+  description: 'Difference in floor area per person in end year compared to base year'
   absolute_range: (0.5, 2)
   suggested_range: (0.5, 2)
   default_value: 1
@@ -155,7 +175,53 @@ interventions:
 - filename: energy_demand.yml
 ```
 
+## Sos Model
+
+A sos model brings together previously defined sector models, scenario sets using dependencies to create a graph of interdependencies.
+
+Tasks:
+- add one or more sector models
+- add one or more scenarios (upto one of each from the scenario sets defined)
+- define dependencies to satisfy all model inputs
+
+```yaml
+name: energy
+description: 'A system of systems model which encapsulates the future supply and demand of energy for the UK'
+scenario_sets: # Select 0 or more of the scenario sets
+- population 
+sector_models: # Select 1 or more of the sector models
+- energy_demand
+- energy_supply
+dependencies: # Define dependencies to satisfy all model inputs
+- source_model: population
+  source_model_output: count
+  sink_model: energy_demand
+  sink_model_input: population
+- source_model: energy_demand
+  source_model_output: gas_demand
+  sink_model: energy_supply
+  sink_model_input: natural_gas_demand
+```
+
 ## Model Run
-- timesteps
+- define list of timesteps (a subset of consecutive or non-consecutive years from 2015 to 2050 inclusive)
+- add one sos_model
 - decision module
 - [add narrative data](./use_cases#use-case-6-manage-narratives)
+
+An example model run configuration file:
+
+```yaml
+timesteps:
+- 2015
+- 2020
+- 2025
+sos_model: energy
+decision_module: energy_moea.py # A python implementation of an algorithm
+scenarios:
+- population: 'High Population (ONS)'
+narratives:
+- technology:
+  - 'Energy Demand - High Tech'
+- governance: 'Central Planning'
+```
