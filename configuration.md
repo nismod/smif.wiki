@@ -44,6 +44,10 @@ The project folder structure should look something like this:
 ```
 The `project.yml` file contains all metadata and a record of the contents of the configuration and data folders.
 
+## Activity Diagram
+
+![Configuration Activity Diagram](./config_flow.png)
+
 
 ## Project File
 
