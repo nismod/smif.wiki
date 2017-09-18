@@ -87,8 +87,8 @@ The process of configuring a model commences from the bottom up, from atomic com
 Prior to defining models or loading data, there are a small number of project level specifications:
 
 - specify project folder/data connection (could be implicit in current folder location)
-- define scenario sets e.g. population, economic growth, climate ([Use Case 3](./use_cases#use-case-3--manage-scenario-sets))
-- define narrative sets e.g. governance, technology ([Use Case 5](./use_cases#use-case-5--manage-narrative-sets))
+- define scenario sets e.g. population, economic growth, climate ([Use Case 3](./use_cases#use-case-3-manage-scenario-sets))
+- define narrative sets e.g. governance, technology ([Use Case 5](./use_cases#use-case-5-manage-narrative-sets))
 
 ## Managing Project Data
 
@@ -97,8 +97,8 @@ Project level data is required by all other elements that make up a system-of-sy
 Strictly speaking, only the definition of scenario sets are required for configuration of sector model input and outputs, but data is required at runtime.
 
 - [add scenario data](./use_cases#use-case-4-manage-scenarios)
-- [add spatial resolution data](./use_cases#use-case-manage-resolution-sets)
-- [add temporal resolution data](./use_cases#use-case-manage-resolution-sets)
+- [add spatial resolution data](./use_cases#use-case-8-manage-resolution-sets)
+- [add temporal resolution data](./use_cases#use-case-8-manage-resolution-sets)
 
 ## Model-specific project configuration
 
