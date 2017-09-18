@@ -318,12 +318,13 @@ interval and region registers.
 the model)
 5. «system» displays list of classnames in model wrapper
 6. Actor chooses the classname from list
+7. Actor **Manages Inputs/Outputs**
 7. Actor **Manages Interventions**
 7. Actor **Manages Parameter Configurations**
 7. Actor saves simulation model configuration
 8. «system» saves configuration to «database»
-9. «system» returns focus to model configuration interface page now displaying
-added model configuration
+9. «system» returns focus to scetor model list page now displaying
+added sector model configuration
 #### Alternative Flows:
 3 a. Edit an existing simulation model configuration
 
@@ -343,6 +344,11 @@ added model configuration
   4. Actor confirms deletion
   5. «system» saves changes to «database»
 
+5 a. «system» cannot import model wrapper (compile error)
+
+  1. Error reported back to Actor
+  2. Return to step 2.
+
 #### Extensions:
 2  a. No model configurations exist
 
@@ -351,6 +357,24 @@ added model configuration
 8  a. Database connection error
 
 1. Resolve connection problems
+
+[^Top](./use_cases#use-cases)
+
+### Use Case 15: Manage Inputs/Outputs
+
+#### Primary Actor: Modeller
+#### Supporting Actors: 
+#### Main Success Scenario:
+1. «system» displays list of sector model inputs and outputs
+2. Actor adds new input or output, choosing from list of spatial
+and temporal resolutions, and units, name and description
+3. Actor saves input/output, «system displays list of sector model inputs»
+
+#### Extensions:
+2  a. Spatial/temporal resolution or unit not defined.
+
+   1. «system» directs Actor to add spatial/temporal resoltions prior to trying to add input to sector model
+   2. «system» allows partial save of sector model
 
 [^Top](./use_cases#use-cases)
 
