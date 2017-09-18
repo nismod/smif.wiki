@@ -6,4 +6,4 @@
 
 - [Use Cases](./use_cases)
 - [User Stories](./user_stories)
-- [Project Configuration](./configuration.md)
+- [Project Configuration](./configuration)
