@@ -218,6 +218,8 @@ dependencies: # Define dependencies to satisfy all model inputs
 An example model run configuration file:
 
 ```yaml
+name: 'unique_model_run_name'
+stamp: 2017-09-20T12:53:23+00:00
 timesteps:
 - 2015
 - 2020
