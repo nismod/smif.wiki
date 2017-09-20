@@ -145,10 +145,10 @@ The process of adding a sector model follows the order shown below:
 - [manage inputs and outputs](./use_cases#use-case-15-manage-inputsoutputs)\*
 - [manage parameters](./use_cases#use-case-11-manage-parameter-configurations)\*
 - [define interventions](./use_cases#use-case-9-manage-interventions)\*
-  - initial conditions ()\*
-  - system (historical interventions)\*
+  - initial conditions (historical interventions)\*
+  - system (initial state)\*
 
-Asterixed tasks are optional and can be completed later. The system should visually warn the user if these elements are empty.
+Asterixed (\*) tasks are optional and can be completed later. The system should visually warn the user if these elements are empty.
 
 The addition of a sector model should create the file e.g. `energy_demand.yml` in the `/config/sector_models/` folder.
 
@@ -176,7 +176,9 @@ parameters:
   default_value: 1
   units: percentage
 interventions:
-- filename: energy_demand.yml
+- ./energy_demand.yml
+initial_conditions:
+- ./energy_demand_init.yml
 ```
 
 ## Sos Model
