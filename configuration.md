@@ -207,6 +207,9 @@ dependencies: # Define dependencies to satisfy all model inputs
   source_model_output: gas_demand
   sink_model: energy_supply
   sink_model_input: natural_gas_demand
+max_iterations: 20,
+convergence_absolute_tolerance: 1e-5,
+convergence_relative_tolerance: 1e-5
 ```
 
 ## Model Run
