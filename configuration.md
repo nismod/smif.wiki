@@ -219,6 +219,7 @@ An example model run configuration file:
 
 ```yaml
 name: 'unique_model_run_name'
+description: 'a description of what the model run contains'
 stamp: 2017-09-20T12:53:23+00:00
 timesteps:
 - 2015
