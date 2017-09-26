@@ -237,3 +237,14 @@ narratives:
   - 'Energy Demand - High Tech'
 - governance: 'Central Planning'
 ```
+
+## An Example Narrative File
+
+```yaml
+global:
+- name: discount_rate
+  value: 0.05
+energy_demand:
+- name: assump_diff_floorarea_pp
+  value: 0.5
+```
