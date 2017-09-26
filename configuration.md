@@ -79,18 +79,20 @@ scenario_data:
   description: 'The High ONS Forecast for UK population out to 2050'
   filename: population_high.csv
   scenario_set: population
-  parameter: population_count # Enables one or more outputs to be defined per scenario e.g. counts, density, floor area, household numbers, etc.
-  spatial_resolution: lad
-  temporal_resolution: annual
-  units: people
+  parameters:
+  - name: population_count # Enables one or more outputs to be defined per scenario e.g. counts, density, floor area, household numbers, etc.
+    spatial_resolution: lad
+    temporal_resolution: annual
+    units: people
 - name: 'Low Population (ONS)'
   description: 'The Low ONS Forecast for UK population out to 2050'
   filename: population_low.csv
   scenario_set: population
-  parameter: population_count 
-  spatial_resolution: lad
-  temporal_resolution: annual
-  units: people
+  parameters:
+  - name: population_count 
+    spatial_resolution: lad
+    temporal_resolution: annual
+    units: people
 narrative_data:
 - name: 'Energy Demand - High Tech'
   description: 'High penetration of SMART technology on the demand side'
