@@ -25,6 +25,9 @@ The project folder structure should look something like this:
     /model_runs
       20170918_energy.yml
   /data
+    /initial_conditions
+      energy_demand_existing.yml
+      energy_supply_existing.yml
     /intervals
       # Columns: id, start_hour, end_hour
       hourly.csv
@@ -180,7 +183,7 @@ parameters:
 interventions:
 - ./energy_demand.yml
 initial_conditions:
-- ./energy_demand_init.yml
+- energy_demand_existing.yml
 ```
 
 ## Sos Model
@@ -209,8 +212,8 @@ dependencies: # Define dependencies to satisfy all model inputs
   source_model_output: gas_demand
   sink_model: energy_supply
   sink_model_input: natural_gas_demand
-max_iterations: 20,
-convergence_absolute_tolerance: 1e-5,
+max_iterations: 20
+convergence_absolute_tolerance: 1e-5
 convergence_relative_tolerance: 1e-5
 ```
 
