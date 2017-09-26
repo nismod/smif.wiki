@@ -1,6 +1,14 @@
 # Design of the data layer
 
-## Public API
+## Public API - simulation model requirements
+
+```python
+read_scenario_data(scenario_name, timestep,
+                   spatial_resolution,
+                   temporal_resolution)
+```
+
+## Public API - smif requirements
 
 ```python
 read_sos_model_runs(): list(ModelRun)

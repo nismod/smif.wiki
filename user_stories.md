@@ -36,6 +36,10 @@ __As an__ analyst
 __I want__ to explore the range of scenarios dimensions visually
 __So that__ it is easier to understand the range of uncertainty portrayed across the scenarios
 
+__As a__ modeller
+__I want__ to define a scenario model batch process
+__So that__ I can transform high level scenario data into low-level sector data
+
 ## Database
 
 __As a__ database administrator
@@ -78,6 +82,10 @@ __So that__ I can choose between scenarios when defining a model run
 ## Decisions
 
 __As a__ modeller
+__I want__ use a multi-objective evolutionary algorithm
+__So that__ I can to explore trade-offs between different portfolios of investments
+
+__As a__ modeller
 __I want__ to define a pre-specified planning pipeline
 __So that__ I can run a SosModel to see what happens
 
@@ -104,3 +112,14 @@ __So that__ I can pick one or more
 __As a__ decision manager
 __I want__ to run a SosModel in an iteration
 __So that__ I can see the effect of my choice of interventions
+
+__As a__ modeller
+__I want__ to specify the spatial constraints on interventions
+__So that__ I can create a realistic picture of where investments could take place
+
+__As a__ modeller
+__I want__ to model maximum build rates of technologies
+__So that__ I can include realistic representation of the UK's human capacity to build out infrastructure
+
+
+
