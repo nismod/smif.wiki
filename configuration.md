@@ -253,3 +253,32 @@ energy_demand:
 - name: assump_diff_floorarea_pp
   value: 0.5
 ```
+
+## Example Intervals File
+
+# Columns: id, start_hour, end_hour
+```csv
+id,start_hour,end_hour
+1,0,8760
+```
+
+## Example Scenario File
+
+```csv
+timestep,region,interval,value
+2010,England,1,52000000
+2010,Scotland,1,5100000
+2010,Wales,1,2900000
+2015,England,1,53000000
+2015,Scotland,1,5300000
+2015,Wales,1,3000000
+2020,England,1,54000000
+2020,Scotland,1,5500000
+2020,Wales,1,3200000
+```
+
+## Example Region File
+
+See [example geojson file](https://github.com/nismod/smif/blob/develop/tests/fixtures/single_run/data/regions/oxfordshire/regions.geojson)
+
+
