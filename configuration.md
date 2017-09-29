@@ -15,8 +15,8 @@ The project folder structure should look something like this:
 
 ```
 /nismod2
+  project.yml
   /config
-    project.yml
     /sector_models
       energy_demand.yml
       energy_supply.yml
@@ -80,22 +80,22 @@ units: user_units.txt # Pint config file
 scenario_data:
 - name: 'High Population (ONS)'
   description: 'The High ONS Forecast for UK population out to 2050'
-  filename: population_high.csv
   scenario_set: population
   parameters:
   - name: population_count # Enables one or more outputs to be defined per scenario e.g. counts, density, floor area, household numbers, etc.
     spatial_resolution: lad
     temporal_resolution: annual
     units: people
+    filename: population_high.csv
 - name: 'Low Population (ONS)'
   description: 'The Low ONS Forecast for UK population out to 2050'
-  filename: population_low.csv
   scenario_set: population
   parameters:
   - name: population_count 
     spatial_resolution: lad
     temporal_resolution: annual
     units: people
+    filename: population_low.csv
 narrative_data:
 - name: 'Energy Demand - High Tech'
   description: 'High penetration of SMART technology on the demand side'
