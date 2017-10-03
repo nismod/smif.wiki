@@ -887,6 +887,32 @@ sub-problem until it finds an optimal solution, fixes the decisions in the
 initial timestep, and then moves to the next timestep whereupon the process
 begins again.
 
+### User Narrative: Multi-Objective Optimisation with an Evolutionary Algorithm
+
+Fred wishes to explore the trade-offs between three objectives,
+cost, resilience and carbon emissions (the trilemma). 
+He develops a multi-objective evolutionary algorithm which finds a pareto 
+optimal set of decision options. In each iteration, called a _generation_, 
+the algorithm evaluates a number of candidate decision options _individuals_, 
+which denote which interventions are made when and where. 
+In a typical analysis, the algorithm is run for 250 generations, 
+where each generation contains 100 individuals. 
+Given a time horizon of 50 years with 10 time steps of 5 years, 
+this require 10 * 100 * 250 = 250,000 executions of the system-of-systems 
+model.
+
+The algorithm views the decisions available to the system-of-systems model as 
+a binary array. This array is permuted with the population of individuals
+within a generation over generations. Each individual represents a different
+combination of the available decisions. The decision module is responsible for
+providing the algorithm with an interface to the system-of-systems model. The
+decision module accumulates the available interventions from each of the 
+simulation models in the system-of-systems model and presents them two the
+algorithm as a binary array. For each individual combination chosen by the
+algorithm, the decision module then converts the binary array back into
+interventions which are passed to the simulation models at runtime. The
+decision module then passes back the objective values for the three objectives
+cost, resilience and carbon emissions.
 
 ### Use Case: Planning Window
 
