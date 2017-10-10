@@ -247,11 +247,9 @@ narratives:
 
 ```yaml
 global:
-- name: discount_rate
-  value: 0.05
+  discount_rate: 0.05
 energy_demand:
-- name: assump_diff_floorarea_pp
-  value: 0.5
+  assump_diff_floorarea_pp: 0.5
 ```
 
 ## Example Intervals File
