@@ -257,7 +257,7 @@ energy_demand:
 # Columns: id, start_hour, end_hour
 ```csv
 id,start_hour,end_hour
-1,0,8760
+1,PT0H,PT8760H
 ```
 
 ## Example Scenario File
