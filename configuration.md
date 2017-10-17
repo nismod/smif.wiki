@@ -68,7 +68,7 @@ narrative_sets:
 region_sets:
 - name: lad
   description: 'Local authority districts for the UK'
-  filename: lad.csv
+  filename: lad.shp
 interval_sets:
 - name: hourly
   description: 'The 8760 hours in the year named by hour'
