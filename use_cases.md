@@ -55,22 +55,22 @@ See - [Actors](./actors#actors) for a list of actors
 
 ## Scenarios and Scenario Sets
 
-A _Scenario_ is a source of data which is used to manage uncertainties beyond 
-the control of a decision maker. For all practical purposes, models treat 
-scenarios as a source of model input values. As with other data sources, 
+A _Scenario_ is a source of data which is used to manage uncertainties beyond
+the control of a decision maker. For all practical purposes, models treat
+scenarios as a source of model input values. As with other data sources,
 scenarios have a spatial and temporal resolution.
 
 A _Scenario Set_ is a collection of scenarios of the same type.
 When configuring a _SosModel_, free inputs to a model will be associated with
-a _Scenario Set_, deferring the choice of scenario to the definition of the 
+a _Scenario Set_, deferring the choice of scenario to the definition of the
 _Model Run_.
 
 ### Usage Narrative: Adding a new scenario
 
 Chris uploads the `electricity demand` scenario data using the scenario manager.
 He first defines a new scenario set called `Demand Scenarios`, then adds the
-`central electricity demand` scenario to the set, uploading the data from a 
-flat file. He then selects the spatial and temporal resolution already uploaded 
+`central electricity demand` scenario to the set, uploading the data from a
+flat file. He then selects the spatial and temporal resolution already uploaded
 in the gazateer to associate with the `central electricity demand scenario`.
 
 ### Use Case 3: Manage Scenario Sets
@@ -190,7 +190,7 @@ or parameters.
 #### Main Success Scenario:
 1. «system» displays list of resolution sets
 2. Actor creates new resolution definition
-3. Actor enters unique name, selects type (temporal or spatial) and enters path 
+3. Actor enters unique name, selects type (temporal or spatial) and enters path
    to the data file
 4. «system» validates and writes resolution definition to «database»
 
@@ -215,11 +215,11 @@ An Intervention is a possible action which has a name, a number of
 required attributes, including `capital cost`, `economic_lifetime`, `capacity`
 and `operational_life`, other attributes and `location`, but no build date.
 
-Interventions are intrinsically linked to sector models in that they 
+Interventions are intrinsically linked to sector models in that they
 correspond to one, and only one simulation model.
 
-Interventions are collected into a package so that the 
-_Decision Manager_ can choose which to perform, where and when. 
+Interventions are collected into a package so that the
+_Decision Manager_ can choose which to perform, where and when.
 An _Intervention_ is the smallest divisible unit of a decision within the
 framework.
 
@@ -256,7 +256,7 @@ Dialogue box closes.
 2. «system» requests confirmation
 4. «system» writes changes to «database»
 
-#### Extentions: 
+#### Extentions:
 3  a. One or more interventions already exist in list
 
 1. «system» displays list of duplicate interventions.
@@ -363,7 +363,7 @@ added sector model configuration
 ### Use Case 15: Manage Inputs/Outputs
 
 #### Primary Actor: Modeller
-#### Supporting Actors: 
+#### Supporting Actors:
 #### Main Success Scenario:
 1. «system» displays list of sector model inputs and outputs
 2. Actor adds new input or output, choosing from list of spatial
@@ -401,27 +401,90 @@ from the simulation model.
 #### Supporting Actors: ScenarioModel
 #### Main Success Scenario:
 1.
-5. 
+5.
 
 
-### Use Case: 🔩 Request Data :fish:
-At runtime a simulation model needs access to scenario data, 
-simulation parameters, or other data in a different format to that delivered
-by the containing SosModel.
+### Use Case: 🔩 Request Data 🐟
+At runtime a simulation model needs access to simulation parameters, scenario
+data and data output by other models.
 
-The ScenarioModel should pass requests to the data layer using a friendly API.
-For example:
+A SectorModel makes requests to the data layer using a friendly API.
+
+In one ModelRun a SectorModel might get its data from scenario data (e.g. 'High
+Population projection'), in another ModelRun that might be the output of a
+demographics model which runs each timestep too. These details are hidden from
+the SectorModel by the DataHandle.
+
+The containing CompositeModel (a SosModel or ModelSet) has responsibility for
+creating (or adapting) a DataHandle with the correct ModelRun name, current
+timestep, timesteps, ModelSet iteration.
+
+Where a ModelRun or ModelRunner simulates multiple options for decisions, it is
+responsible for creating (or adapting) a DataHandle specialised for a given
+decision iteration.
+
+For example, within SectorModel.simulate(), we can call:
 ```
-smif.data.scenario.get_data('population', [2015], 'all').as_dict()
-smif.data.simulation.get_data('timesteps')
-smif.data.regions.get_data('lad')
-smif.data.intervals.get_data('annual')
+data_handle.get_data('population')
+data_handle.get_base_timestep_data('road_trips')
+data_handle.get_previous_timestep_data('dynamic_model_output')
+data_handle.get_parameter('travel_cost_coefficient_alpha')
 ```
+which will return the correct data or parameters, whatever the data source and
+indifferently to whether the parameters are local or global, default or
+overridden by a Narrative.
 
-#### Primary Actor: Modeller
-#### Supporting Actors: ScenarioModel
+#### Primary Actor: SectorModel
+#### Supporting Actors: DataHandle, SosModel, ModelSet
 #### Main Success Scenario:
-1. 
+1. SectorModel gains access to required data for the relevant modelrun (and for
+   any sub-tasks within the modelrun such as iterations while solving decision
+   algorithms or dependency loops).
+
+
+### Use Case: 🔩 Return Results 🐟
+At runtime a simulation model needs to write out or return results.
+
+A SectorModel makes requests to the data layer using the friendly DataHandle
+API. As with Request Data above, the containing CompositeModel or ModelRunner
+has responsibility for creating or adapting a DataHandle which will access the
+correct subset of data.
+
+For example, within SectorModel.simulate(), we can call:
+```
+data_handle.set_results('population', data)
+```
+
+#### Primary Actor: SectorModel
+#### Supporting Actors: DataHandle, SosModel, ModelSet
+#### Main Success Scenario:
+1. SectorModel writes its results so that they are available to containing
+   processes and other SectorModels.
+
+
+### Use Case: 🔩 Access Results 🐟
+At runtime a containing process (e.g. ModelRunner, ModelSet or SosModel) needs
+to access the outputs from its contained models.
+
+At test time or in an interactive session (notebook. REPL) it is also convenient
+to have straightforward access to results.
+
+As with Request Data and Return Results, the details of accessing model results
+should be hidden behind the DataHandle API.
+
+For example, within ModelSet.simulate(), we could call:
+```
+data_handle.get_results('population', model_name='demographics', modelset_iteration=10)
+data_handle.get_results('population', model_name='demographics', modelset_iteration=11)
+data_handle.get_results('population', model_name='demographics', modelset_iteration=12)
+```
+in order to then test whether a model's results are converging.
+
+#### Primary Actor: ModelSet
+#### Supporting Actors: DataHandle
+#### Main Success Scenario:
+1. A ModelSet accesses results computed by any of the SectorModels which it
+   contains.
 
 [^Top](./use_cases#use-cases)
 
@@ -450,9 +513,9 @@ description: "Technology uptake for washing machine for end-use wet"
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
-2. Actor creates new parameter configuration with a unique 
-(to the simulation model) name, plus attributes including description, 
-default value, range, suggested range, dimension, type (float, int, bool), 
+2. Actor creates new parameter configuration with a unique
+(to the simulation model) name, plus attributes including description,
+default value, range, suggested range, dimension, type (float, int, bool),
 3. «system» validates changes and writes parameter configuration to «database»
 
 #### Alternative Flows:
@@ -504,8 +567,8 @@ project.
 Now two models exist in the SosModel configuration, Chris needs to link the
 model input and outputs to one another to define dependencies. The «system»
 displays a visual representation of the models inputs and outputs.
-He connects the `water_demand` output from energy model to the `water_demand` 
-input of the water supply model. 
+He connects the `water_demand` output from energy model to the `water_demand`
+input of the water supply model.
 A «system» warning notifies Chris that he has connected
 inputs and outputs with a different spatio-temporal resolution. Luckily,
 Chris is prepared, and has written a function to cope with this which he wishes
@@ -515,7 +578,7 @@ input to the energy model, `electricity demand`, and categorises its source as
 a scenario input. Then, he selects the `rainfall` input to the water supply
 model and categorises its source as a scenario input. This will allow him to
 select multiple different scenarios when running this SosModel i.e. defer the
-selection of the model inputs to the definition of the model run. 
+selection of the model inputs to the definition of the model run.
 
 Chris saves the SosModel configuration and goes for a cup of tea.
 
@@ -598,16 +661,16 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 
 ### Usage Narrative: Configuring a Model Run to study energy water resilience
 
-Harpreet and Chris now wish to conduct a number of model runs using their 
+Harpreet and Chris now wish to conduct a number of model runs using their
 combined energy and water system-of-systems model. They start by defining a
 reference scenario model run. Harpreet navigates to the model run configuration
 page, and observes the empty list of model runs. Clicking on the 'New Model Run'
 button, she enters a description of the model run, and selects the SosModel
 configuration `es_resilience` from a list. A visual graphic representing the
 SosModel pops up showing the inputs `rainfall` and `electricity demand` and the
-outputs `unmet demand`.  The `unmet demand` parameter is automatically  linked 
+outputs `unmet demand`.  The `unmet demand` parameter is automatically  linked
 to a `results` node. The `rainfall` and `electricity demand` are unlinked.
-Harpreet selects the rainfall sub-category of climate scenario `central case` 
+Harpreet selects the rainfall sub-category of climate scenario `central case`
 from a series of drop down menus, and `rainfall` appears as a data source on
 the visualisation. She drags a link between the two `rainfall` nodes to link
 them, accepting the default area-weighting for spatio-temporal conversion.
@@ -690,7 +753,7 @@ chosen SosModel must be linked to scenario data
 
 ### Usage Narrative: Running a Model Run to study energy water resilience
 
-After finishing the configuration of the model run, Harpreet navigates to the 
+After finishing the configuration of the model run, Harpreet navigates to the
 Model Run list, and scans through the list. She filters by model run status, to
 show only runs with the status `Ready`. She selects the model run, and clicks
 `Submit Model Run`. The system responds informing her that the run has been
@@ -732,9 +795,9 @@ type (planning/rules/optimisation)
 #### Main Success Scenario:
 1. Actor receives the run order from ModelRun along with SosModel,
    ModelHorizon, DecisionManager, Scenario and Narrative objects.
-2. For each year in the ModelHorizon: 
+2. For each year in the ModelHorizon:
 3. Actor **requests decisions**
-5. Actor **compiles data** and **pass in parameter data** to SosModel 
+5. Actor **compiles data** and **pass in parameter data** to SosModel
    and asks SosModel to initialise itself
 6. Actor passes the decision to the SosModel and runs a simulation
 
@@ -753,7 +816,7 @@ type (planning/rules/optimisation)
 #### Supporting Actors: ParameterList, ScenarioList, SosModel, ScenarioModel
 #### Main Success Scenario:
 1. Actor builds data dictionary from global and model parameter configurations
-2. Actor looks up narrative policy files attached to ModelRun and overrides 
+2. Actor looks up narrative policy files attached to ModelRun and overrides
    values in data dictionary with new values
 
 
@@ -767,13 +830,13 @@ type (planning/rules/optimisation)
 
 Harpreet returns to the Model Run screen and filters on `Successful`
 status. No model run appears, as her run has not yet finished. She removes the
-filter and sorts by `Submission Time` and finds her Model Run at the top of 
+filter and sorts by `Submission Time` and finds her Model Run at the top of
 the list. She selects it and tries to click `View Results`, but the button is
 greyed out.
 
 Later, Harpreet returns to the Model Run screen and filters on `Successful`
-status. He model run appears at the top of the list. 
-She selects it and clicks `View Results`. The black results dashboard is 
+status. He model run appears at the top of the list.
+She selects it and clicks `View Results`. The black results dashboard is
 displayed with space where a range of useful metrics could be shown. She
 configures the dashboard with a number of useful result widgets, so that she can
 ensure at a glance that the model is performing as it should.
@@ -836,36 +899,36 @@ exists in the model run list
 
 Derek defines a series of business rules in the rule-based decision layer
 which represent how the solid waste sector performs its regulatory duties. He
-does this by linking the value of model outputs with conditions and defining 
+does this by linking the value of model outputs with conditions and defining
 actions to be taken when those conditions are not met.
 
-He starts up the model run. The model runner configures the decision manager 
-with the rule-based algorithm. The algorithm compiles the rules, runs the 
-SosModel simulation (which includes the solid waste model) 
-for the first time period in a first iteration. A high 'emissions' model output 
-causes one of the rule conditions to fail, and the algorithm chooses one 
-intervetion from a set of interventions as the action. 
-The algorithm reruns for a second iteration and the new action corrects the 
-path of the model. Now all the conditions are met, the model completes 
+He starts up the model run. The model runner configures the decision manager
+with the rule-based algorithm. The algorithm compiles the rules, runs the
+SosModel simulation (which includes the solid waste model)
+for the first time period in a first iteration. A high 'emissions' model output
+causes one of the rule conditions to fail, and the algorithm chooses one
+intervetion from a set of interventions as the action.
+The algorithm reruns for a second iteration and the new action corrects the
+path of the model. Now all the conditions are met, the model completes
 successfully, and the sequence of decisions is returned to the model runner.
 
-While the model is running, Derek observes the log which details the actions 
+While the model is running, Derek observes the log which details the actions
 which are triggered by the model outputs and the performance of the model.
 
 ### User Narrative: Optimisation
 
 Jenny sets up her model-run with an optimisation algorithm which
 chooses decisions according to the criteria of least cost. The planning window
-is set to the default value, which is the same length as the model horizon. 
-She sets the model running. The algorithm runs a number of iterations until it 
-arrives at the lowest cost. 
+is set to the default value, which is the same length as the model horizon.
+She sets the model running. The algorithm runs a number of iterations until it
+arrives at the lowest cost.
 
-In each iteration, the algorithm selects, for each timestep in the horizon, 
+In each iteration, the algorithm selects, for each timestep in the horizon,
 a number of interventions from the list of available interventions and
 runs the simulation on the SosModel.
 
-After each run of the SosModel, the algorithm now receives results of the 
-simulation and assesses whether it should continue exploring the decision space 
+After each run of the SosModel, the algorithm now receives results of the
+simulation and assesses whether it should continue exploring the decision space
 or exploit the current best available decision.
 
 Jenny views the progress of the algorithm via the logs, which detail the time,
@@ -883,30 +946,30 @@ decision horizon in the water supply sector. She sets the planning window to
 when assessing whether the current decision is optimal, all other information
 is disregarded. This results in the creation of a sub-problem with a horizon of
 10 years rather than the entire model horizon. The algorithm iterates over this
-sub-problem until it finds an optimal solution, fixes the decisions in the 
+sub-problem until it finds an optimal solution, fixes the decisions in the
 initial timestep, and then moves to the next timestep whereupon the process
 begins again.
 
 ### User Narrative: Multi-Objective Optimisation with an Evolutionary Algorithm
 
 Fred wishes to explore the trade-offs between three objectives,
-cost, resilience and carbon emissions (the trilemma). 
-He develops a multi-objective evolutionary algorithm which finds a pareto 
-optimal set of decision options. In each iteration, called a _generation_, 
-the algorithm evaluates a number of candidate decision options _individuals_, 
-which denote which interventions are made when and where. 
-In a typical analysis, the algorithm is run for 250 generations, 
-where each generation contains 100 individuals. 
-Given a time horizon of 50 years with 10 time steps of 5 years, 
-this require 10 * 100 * 250 = 250,000 executions of the system-of-systems 
+cost, resilience and carbon emissions (the trilemma).
+He develops a multi-objective evolutionary algorithm which finds a pareto
+optimal set of decision options. In each iteration, called a _generation_,
+the algorithm evaluates a number of candidate decision options _individuals_,
+which denote which interventions are made when and where.
+In a typical analysis, the algorithm is run for 250 generations,
+where each generation contains 100 individuals.
+Given a time horizon of 50 years with 10 time steps of 5 years,
+this require 10 * 100 * 250 = 250,000 executions of the system-of-systems
 model.
 
-The algorithm views the decisions available to the system-of-systems model as 
+The algorithm views the decisions available to the system-of-systems model as
 a binary array. This array is permuted with the population of individuals
 within a generation over generations. Each individual represents a different
 combination of the available decisions. The decision module is responsible for
 providing the algorithm with an interface to the system-of-systems model. The
-decision module accumulates the available interventions from each of the 
+decision module accumulates the available interventions from each of the
 simulation models in the system-of-systems model and presents them two the
 algorithm as a binary array. For each individual combination chosen by the
 algorithm, the decision module then converts the binary array back into
@@ -922,9 +985,9 @@ Interventions are chosen in each timestep in a Planning View. Interventions are
 only persisted for the first timestep in the Planning View.
 
 The set of Planning Views is a deterministic function of the model horizon and
-the planning window. If the planning window does not cover the model horizon, 
-on each iteration, the algorithm moves to the PlanningView which begins with 
-the next timestep and continues until the whole model horizon has been covered. 
+the planning window. If the planning window does not cover the model horizon,
+on each iteration, the algorithm moves to the PlanningView which begins with
+the next timestep and continues until the whole model horizon has been covered.
 The system state is copied from the end of the previous timestep.
 
 An Iteration is a single pass through the timesteps in a planning view.
@@ -945,7 +1008,7 @@ simulate command.
 8. ModelRunner attaches results to Iteration
 
 #### Extensions
-1 a. Planning Window is 1 < x < ModelHorizon 
+1 a. Planning Window is 1 < x < ModelHorizon
   1. In each timestep, decisions are chosen for the current timestep, and then
   each timestep in the PlanningView is performed to assess performance.
   Algorithm then moves to the next timestep.
@@ -956,7 +1019,7 @@ simulate command.
 
 
 ### Use Case 11: Define a pre-specified planning strategy
-#### Precondition: 
+#### Precondition:
 #### Actor: Modeller
 #### Scenario:
 1. Actor navigates to planning interface
@@ -985,14 +1048,14 @@ simulate command.
 1. DM asks strategy for a decision
 2. Strategy requests list of available interventions
 3. SosModel returns list of interventions
-4. 
+4.
 
 1. Controller requests results from Model Runner for Model Run
 2. Model Runner looks up Strategy Configuration for Model Run
 3. Model Runner **Loads SosModel Data**
 4. Model Runner initialises Decision Manager with configuration
 5. Model Runner requests decisions from Decision Manager for Time Horizon
-5. Decision Manager 
+5. Decision Manager
 
 [^Top](./use_cases#use-cases)
 

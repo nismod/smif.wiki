@@ -6,7 +6,7 @@ that researchers play can be rather different, hence why there is no
 generic 'researcher' actor
 
 ## Primary Actors
-- Modeller - an infrastructure simulation model developer 
+- Modeller - an infrastructure simulation model developer
              with high technical skills
 - Analyst - an expert user of the model results
 - Public - a member of the public
@@ -15,7 +15,7 @@ generic 'researcher' actor
 
 ## Secondary Actors
 
-- SosModel - a collection of Model objects enabling the running of an 
+- SosModel - a collection of Model objects enabling the running of an
   inter-dependent system-of-systems model
 - ScenarioModel - the runtime instance of scenario data
 - SectorModel - the runtime instance of a scenario model, knows how to run a
@@ -33,5 +33,7 @@ generic 'researcher' actor
 - Project - contains ModelRun, Results, Scenarios, Narratives and Strategies
 
 - DataLayer - the interface between the data store and smif
+- DataHandle - helper object to pass to a SectorModel, giving access to
+  parameters, data and other model outputs while hiding details
 - Database - hosted storage configuration data, parameter data, scenarios etc.
 - YamlFile - local storage of configuration data, parameter data, scenarios etc.
