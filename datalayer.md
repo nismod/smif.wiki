@@ -1,68 +1,58 @@
 # Design of the data layer
 
-## Public API - simulation model requirements
+## Public API - DataHandle requirements on behalf of SimulationModel
 
 ```python
-read_scenario_data(scenario_name, timestep,
-                   spatial_resolution,
-                   temporal_resolution)
+read_parameters(modelrun_name, model_name): dict(parameter_name: value for given modelrun_name)
+read_scenario_data(scenario_name, parameter_name, spatial_resolution, temporal_resolution, timestep): numpy.ndarray
+read_results(modelrun_name, model_name, output_name, spatial_resolution, temporal_resolution, timestep=None, modelset_iteration=None, decision_iteration=None): numpy.ndarray
+write_results(modelrun_name, model_name, output_name, data, spatial_resolution, temporal_resolution, timestep=None, modelset_iteration=None, decision_iteration=None)
 ```
 
 ## Public API - smif requirements
 
 ```python
 read_sos_model_runs(): list(ModelRun)
+read_sos_model_run(model_run_name): ModelRun
 write_sos_model_run(ModelRun)
+update_sos_model_run(model_run_name, ModelRun)
+delete_sos_model_run(ModelRun)
 
 read_sos_models(): list(SosModel)
+read_sos_model(sos_model_name)
 write_sos_model(SosModel)
+update_sos_model(sos_model_name, SosModel)
 
 read_sector_models(): list(SectorModel)
 read_sector_model(sector_model_name)
 write_sector_model(SectorModel)
+update_sector_model(sector_model_name, SectorModel)
 
-read_region_sets(): list(RegionSet)
-read_region_set_data(region_set_name)
-read_interval_sets(): list(IntervalSet)
-read_interval_set_data(interval_set_name)
-read_units()
+read_region_definitions(): list(RegionSet)
+read_region_definition_data(region_definition_name)
+write_region_definition(region_definition)
+update_region_definition(region_definition)
 
-write_region_set(data)
-write_interval_set(data)
-write_units(data)
+read_interval_definitions(): list(IntervalSet)
+read_interval_definition_data(interval_definition_name)
+write_interval_definition(interval_definition)
+update_interval_definition(interval_definition)
+
+read_unit_definitions()
+write_unit_definition(UnitDefinition)
 
 read_scenario_sets(): list(ScenarioSet)
-read_scenarios(scenario_set_name): list(Scenario)
-read_scenario_data(scenario_name): data
-
+read_scenario_set(): ScenarioSet
 write_scenario_set(ScenarioSet)
-write_scenario(Scenario)
-write_scenario_data(scenario_name, data)
+update_scenario_set(scenario_set)
 
 read_narrative_sets(): list(NarrativeSet)
-read_narratives(narrative_set_name): list(Narrative)
-read_narrative_data(narrative_name): data
-
+read_narrative_set(narrative_set_name)
 write_narrative_set(NarrativeSet)
+update_narrative_set(narrative_set)
+
+read_narratives(narrative_set_name): list(Narrative)
+read_narrative_data(narrative_name): Narrative
 write_narrative(Narrative)
-write_narrative_data(narrative_set_name, data)
-```
-
-## Implementation details (private methods)
-
-```python
-read_sector_model_inputs(name)
-read_sector_model_outputs(name)
-read_sector_model_parameters(name)
-read_sector_model_interventions(name)
-read_sector_model_initial_conditions(name)
-
-write_sector_model_inputs(sector_model_name, data)
-write_sector_model_outputs(sector_model_name, data)
-write_sector_model_parameters(sector_model_name, data)
-write_sector_model_interventions(sector_model_name, data)
-write_sector_model_initial_conditions(sector_model_name, data)
-
-read_sos_model_dependencies(name)
-write_sos_model_dependencies(sos_model_name, data)
+update_narrative(narrative_name, Narrative)
 ```
