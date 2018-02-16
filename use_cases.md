@@ -60,18 +60,14 @@ the control of a decision maker. For all practical purposes, models treat
 scenarios as a source of model input values. As with other data sources,
 scenarios have a spatial and temporal resolution.
 
-A _Scenario Set_ is a collection of scenarios of the same type.
+A _Scenario Set_ is a collection of scenarios of the same type with the same facets.
 When configuring a _SosModel_, free inputs to a model will be associated with
 a _Scenario Set_, deferring the choice of scenario to the definition of the
 _Model Run_.
 
 ### Usage Narrative: Adding a new scenario
 
-Chris uploads the `electricity demand` scenario data using the scenario manager.
-He first defines a new scenario set called `Demand Scenarios`, then adds the
-`central electricity demand` scenario to the set, uploading the data from a
-flat file. He then selects the spatial and temporal resolution already uploaded
-in the gazateer to associate with the `central electricity demand scenario`.
+Chris has a set of `electricity demand` data for different anticipated usage scenarios. He defines a new _Scenario Set_ using the Scenario manager and names it `electricity demand`. Within the 'electricity demand' Scenario Set he creates a new Scenario for each anticipated scenario and names them `electricity demand (low)`, `electricity demand (med)` and `electricity demand (high)`. He adds a `facet` to the first scenario and notes that the same `facet` pops up at all other scenarios. He completes the entries for each scenario, by uploading the associated data sets and makes sure that the spatial, temporal resolutions and units are set right.
 
 ### Use Case 3: Manage Scenario Sets
 #### Actor: Data Guru
@@ -81,6 +77,7 @@ in the gazateer to associate with the `central electricity demand scenario`.
 3. Actor creates a new scenario set and gives it a unique name and description
 4. Actor **manages scenarios**
 5. «system» writes changes to «database»
+
 #### Alternative Flows:
 3 a. Actor edits an existing Scenario Set
 
@@ -91,9 +88,9 @@ in the gazateer to associate with the `central electricity demand scenario`.
 
 3 b. Actor deletes an existing Scenario Set
 
-  1. Actor selects existing scenario from the list
-  2. Actor amends attributes
-  3. Actor save changes
+  1. Actor clicks delete button on existing scenario set from the list
+  2. «system» asks for a confirmation
+  3. Actor confirms delete
   4. «system» write changes to database
 
 ### Use Case 4: Manage Scenarios
@@ -101,24 +98,37 @@ in the gazateer to associate with the `central electricity demand scenario`.
 #### Scenario:
 1. «system» displays list of existing scenarios
 2. Actor creates a new scenario
-3. «system» displays import dialogue
-4. Actor selects a flat file containing value, locational and time data
-5. Actor selects relevant metadata including appropriate spatial and temporal
+3. Actor adds facet to scenario
+4. «system» adds same facet to all existing scenarios
+5. Actor selects a flat file containing value, locational and time data
+6. Actor selects relevant metadata including appropriate spatial and temporal
    resolutions
-6. «system» reads in data and writes to «database»
+7. «system» reads in data and writes to «database»
+
 #### Alternative Flows:
-3 a. Actor edits an existing scenario
+2 a. Actor edits an existing scenario
 
   1. Actor selects existing scenario from the list
   2. Actor amends attributes
   3. Actor save changes
   4. «system» write changes to database
 
-3 b. Actor deletes an existing scenario
+2 b. Actor deletes an existing scenario
 
-  1. Actor selects existing scenario from the list
-  2. «system» requests confirmation
+  1. Actor clicks delete button on existing scenario from the list
+  2. «system» asks for a confirmation
+  3. Actor confirms delete
+  4. Actor saves scenario set
   4. «system» write changes to database
+
+3 b. Actor removes a facet from a Scenario
+
+  1. Actor clicks delete button on existing facet from the list
+  2. «system» asks for a confirmation
+  3. Actor confirms delete
+  4. «system» removes faces from all scenarios within the set
+  5. Actor save changes to scenario set
+  6. «system» write changes to database
 
 [^Top](./use_cases#use-cases)
 
