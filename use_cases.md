@@ -520,6 +520,60 @@ description: "Technology uptake for washing machine for end-use wet"
 
 ### Use Case 11: Manage Parameter Configurations
 
+#### Description
+
+Defining a model parameter is a special case of defining a model input or output.
+Model parameters may have one or more dimensions, have a default value, a unit,
+may require exhaustive definition, and have a data type.
+
+Examples include::
+
+    technology uptake - the proportion of an enduse within a sector which is 
+    serviced by a technology at a year, (the intermediate values are interpolated
+    in the model)
+
+    vehicle fleet composition - the proportion of engine types within a vehicle
+    type category for each year
+
+One implementation could be:
+
+An inputs.yaml file::
+  
+  inputs:
+    name: technology_uptake
+    dimensions:
+    - year
+    - end-use
+    - sector
+    - technology
+    default value: 0
+    ranges: (0,1)
+    dtype: float
+    constraints: 'sum over technologies supplying end-use - sector sum == 1'
+    unit: '%'
+  dimensions:
+    year:
+    - 2010
+    - 2020
+    - 2030
+    - 2040
+    sector:
+    - residential
+    technology:
+    - washing machine
+    - dishwasher
+    - incandescent lighting
+    - LED lighting
+    end-use:
+    - wet
+    - lighting
+
+A data_file for each input:
+
+  technology_uptake.csv
+  year,end-use,sector,technology,value
+  2010,wet,residential,washing machine,0.35
+
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
