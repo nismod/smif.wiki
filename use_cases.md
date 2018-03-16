@@ -538,41 +538,44 @@ Examples include::
 One implementation could be:
 
 An inputs.yaml file::
-  
-  inputs:
-    name: technology_uptake
-    dimensions:
-    - year
-    - end-use
-    - sector
-    - technology
-    default value: 0
-    ranges: (0,1)
-    dtype: float
-    constraints: 'sum over technologies supplying end-use - sector sum == 1'
-    unit: '%'
+```yaml  
+inputs:
+  name: technology_uptake
   dimensions:
-    year:
-    - 2010
-    - 2020
-    - 2030
-    - 2040
-    sector:
-    - residential
-    technology:
-    - washing machine
-    - dishwasher
-    - incandescent lighting
-    - LED lighting
-    end-use:
-    - wet
-    - lighting
+  - year
+  - end-use
+  - sector
+  - technology
+  default value: 0
+  ranges: (0,1)
+  dtype: float
+  constraints: 'sum over technologies supplying end-use - sector sum == 1'
+  unit: '%'
+dimensions:
+  year:
+  - 2010
+  - 2020
+  - 2030
+  - 2040
+  sector:
+  - residential
+  technology:
+  - washing machine
+  - dishwasher
+  - incandescent lighting
+  - LED lighting
+  end-use:
+  - wet
+  - lighting
+```
 
 A data_file for each input:
 
-  technology_uptake.csv
-  year,end-use,sector,technology,value
-  2010,wet,residential,washing machine,0.35
+technology_uptake.csv
+```csv
+year,end-use,sector,technology,value
+2010,wet,residential,washing machine,0.35
+```
 
 #### Primary Actor: Modeller
 #### Main Success Scenario
