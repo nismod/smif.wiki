@@ -4,7 +4,7 @@
 
 ***
 
--[Code Style](./code_style)
+- [Code Style](./code_style)
 
 ***
 
