@@ -10,3 +10,9 @@ The "Decision Layer" consists of a number of components. These include:
 - DecisionManager - holds a bundle of strategies, mediates between strategies and provides a clean interface to the ModelRunner
 - ModelRunner - has responsibility for solving a SosModel. This may involve running multiple decision iterations for each planning year, or running multiple planning years in each decision iteration, depending upon the strategy, or collection of strategies, the structure of the SosModel (i.e. the dependencies between SectorModels within the SosModel).
 
+# Design ideas
+
+- The *state* of a model (a list of Intervention that exist in a planning timestep) are stored through the DataHandle
+- A SectorModel does not need to be aware of the mechanism of planning decisions, and is instantiated with a list of interventions that exist for the current timestep (the model's *state*), or reads the state from the DataHandle
+- The ModelRunner `get_decisions()` from the DecisionManager, collects the Intervention data from the InterventionRegister and writes the list of Interventions (the state) to the DataHandle
+- Interventions are aware of their SectorModel association
