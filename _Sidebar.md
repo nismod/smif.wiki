@@ -12,3 +12,4 @@
 - [User Stories](./user_stories)
 - [Project Configuration](./configuration)
 - [Data Layer Design](./datalayer)
+- [Workflow Manager Design](./workflow_manager)
