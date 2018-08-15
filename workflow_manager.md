@@ -2,6 +2,7 @@
 
 ## Concept                                                                                                    
 ```                                                                               
+                                                                               
            +--------------+                                                    
            |  smif-app    |                                                    
            +-------|------+                                                    
@@ -9,14 +10,14 @@
                    |                                                           
                    |                                                           
            +-------|------+                                                    
-  (cli)----| smif-manager |                                                    
-           +-------|------+                                                    
-                   | http-api                                                  
-                   |                                                           
-                   |                                                           
-           +-------|------+                                                    
-   cli ----| smif-runner  |                                                    
-           +--------------+                                                    
+  (cli)----| smif-manager ------------------+                                  
+           +-------|------+                 |                                  
+                   |                        |                                  
+                   |                        |                                  
+                   | http-api               | http-api                         
+           +-------|------+         +-------|------+                           
+   cli ----| smif-runner  |         |     dafni    |                           
+           +--------------+         +--------------+                                                                         
 ```
 
 ### smif-app
@@ -48,3 +49,15 @@
 ```
 
 ## Detailed Design
+
+### smif-manager
+
+`smif-runner register <ip> <number_of_jobs>` register a runner to the smif-manager
+
+### smif-runner
+
+A local service that duplicates the Dafni scheduler API
+
+`smif-runner run` run the runner service
+
+`smif-runner status` get status of runner
