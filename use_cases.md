@@ -349,9 +349,9 @@ model run).
 Each of the sector models needs to be configured so that it
 can be run by *smif*. Models are wrapped using the SectorModel class which
 exposes `initialise` and `simulate` methods.
-Models have input and output parameters,
-each of which have spatial and temporal resolutions definitions stored in the
-interval and region registers.
+Models have inputs, outputs and parameters,
+each of which have associated dimensions.
+
 #### Main Success Scenario:
 1. Actor navigates to simulation model configuration interface page
 2. «system» displays a list of existing simulation model configurations
@@ -612,10 +612,11 @@ year,end-use,sector,technology,value
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
-2. Actor creates new parameter configuration with a unique
-(to the simulation model) name, plus attributes including description,
-default value, range, suggested range, dimension, type (float, int, bool),
-3. «system» validates changes and writes parameter configuration to «store»
+2. Actor creates new parameter configuration with a unique (to the simulation 
+  model) name, plus attributes including description, range, 
+  suggested range, dimension, type (float, int, bool)
+3. Default data is added separately after definition of the parameter metadata
+4. «system» validates changes and writes parameter configuration to «store»
 
 #### Alternative Flows:
 2 a.  Edit an existing parameter
