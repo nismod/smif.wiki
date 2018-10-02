@@ -132,18 +132,57 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 
 [^Top](./use_cases#use-cases)
 
-## Narratives and Narrative Sets
+## Narratives
 
-Narrative Sets hold a collection of one category of narrative policy files.
-Narrative policy file contain instructions which operate on either interventions
-or parameters.
+Narratives hold an ordered central collection of visible model assumptions which 
+override the default values for model parameters.
 
-### Use Case 5: Manage Narrative Sets
+Narratives provide a mechanism that allows users access to individual 
+model parameters across a system-of-systems model in an organised manner.
+
+By defining a new narrative variant, users can define one or more narrative policies
+that override the default values of the model parameters.  These data are stored
+in a sparse manner, where only those entries that are present override the defaults.
+
+### User Narrative
+
+Freddy is conducting a system of systems analysis of energy and digital communications sectors.
+He has already configured two models of energy and digital systems and has defined a number of
+model parameters for each of the models.
+
+Freddy wants to explore possible futures using these coupled models under high 
+and low technological change in these sectors. He creates a 'technological change'
+narrative for his system-of-system model called 'SimEnergyDigital'. The narrative
+form shows the available parameters from each of the energy and digital comms models,
+and he picks from the list to choose only those relevant under the heading of
+'technological change'. These include parameters for cost, efficiencies and also
+a behavioural parameter governing the rate of consumer adoption of new technology.
+He then creates two narrative variants titled "high tech" and "low tech". Freddy
+now fills in values for the parameters he wishes to override.
+
+Freddy can now define and run modelruns that include either his "high tech" or 
+"low tech" narratives.
+
+### Use Case 5: Compose Narrative
+
+#### Actor: Modeller
+#### Main Success Scenario:
+1. Actor navigates to narratives page
+2. «system» displays list of existing Narratives ('Governance')
+3. Actor creates a new narrative and gives it a unique name and description (e.g. 'Technological Change')
+4. Actor adds a system-of-systems model to the narrative
+5. «system» displays list if all parameters contained within the simulation models
+5. Actor adds one or more parameters from the parameter list to narrative
+6. Actor adds one or more variants ('high tech', 'low tech')
+7. Actor links to data file for each of the parameters for each of the variants
+
+
+### Use Case 5: Manage Narratives
 #### Actor: Data Guru
 #### Main Success Scenario:
 1. Actor navigates to the data management page
-2. «system» displays list of existing Narrative Sets ('Governance', 'Technology')
-3. Actor creates a new Narrative Set and gives it a unique name and description
+2. «system» displays list of existing Narratives ('Governance', 'Technology')
+3. Actor creates a new Narrative and gives it a unique name and description
    (e.g. 'Technology')
 4. Actor **Manage Narrative Files**
 5. «system» writes changes to «database»
@@ -962,6 +1001,48 @@ exists in the model run list
 
 ## Decisions
 
+The choice of decision mechanism changes the manner in which the model is run.
+For example, with pre-specified planning, the model state is pre-specified and
+the simulation can run straight through (could be parallelised along years if
+no state is passed from year to year).
+
+With the rule-based approach, decision iterations are required until the rule 
+thresholds pass successfully. Previous timesteps need to complete before moving
+to the next timestep.
+
+With the MOEA approach, each decision iteration contains an entire pre-specified
+pathway over all timesteps in the model horizon which can be simulated in parallel. 
+Bundles of decision iterations make up a generation, and new generations 
+are generated upon completion of each bundle.
+
+### User Narrative: Pre-Specified Planning
+
+Carol defines a pre-specified planning pipeline by choosing combinations of
+interventions, locations and build-years according to the pool of available
+interventions and constraints imposed by the governance, technology and behavioural
+narratives.
+
+Carol begins the model run. The model runner initalises the ModelRun and timesteps
+which builds the SosModel and contained objects.
+The ModelRunner also initialises the DecisionManager, which references 
+the sector-specific planning pipeline as its sole strategy and sets the 
+`decision_iteration` to `0`. 
+The ModelRunner calls the SosModel `simulate` method for the first year contained
+in the `decision_iteration` (note that a decision iteration can hold between `1`
+and `H` planning timesteps, where `H` is the length/cardinality of the set of 
+time intervals).
+For each set in the list of ModelSets: 
+  for each model in the set:
+    the sector model obtains the current state of the system by calling the DecisionManager.get_state() method
+    
+Initial conditions are the list of cumulative interventions that make up the 
+structure of the infrastructure networks contained within the SectorModel.
+
+Each decision iteration represents one route through the decision space.
+
+The DataHandle provides a `get_decisions()` method, which returns the list of
+interventions for the current planning timestep.
+
 ### User Narrative: Rule-Based Approach
 
 Derek defines a series of business rules in the rule-based decision layer
@@ -1112,17 +1193,12 @@ simulate command.
 #### Actor: Decision Manager (DM)
 #### Supporting Actors: Model Runner
 #### Scenario:
-1. DM asks strategy for a decision
-2. Strategy requests list of available interventions
-3. SosModel returns list of interventions
-4.
-
-1. Controller requests results from Model Runner for Model Run
-2. Model Runner looks up Strategy Configuration for Model Run
-3. Model Runner **Loads SosModel Data**
-4. Model Runner initialises Decision Manager with configuration
-5. Model Runner requests decisions from Decision Manager for Time Horizon
-5. Decision Manager
+1. Model Runner initialises Decision Manager with strategy bundle
+1. DM requests the list of interventions from the <<intervention register>>
+2. Model Runner iterates over each iteration-timestep pairing yielded by the DM
+3. For each timestep, Model Runner solves the SosModel
+4. For each sector model in the SosModel, sector model gets the current state of
+   the system from the decision manager.
 
 [^Top](./use_cases#use-cases)
 

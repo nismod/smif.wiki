@@ -82,10 +82,6 @@ __So that__ I can choose between scenarios when defining a model run
 ## Decisions
 
 __As a__ modeller
-__I want__ use a multi-objective evolutionary algorithm
-__So that__ I can to explore trade-offs between different portfolios of investments
-
-__As a__ modeller
 __I want__ to define a pre-specified planning pipeline
 __So that__ I can run a SosModel to see what happens
 
@@ -97,6 +93,10 @@ __As a__ modeller
 __I want__ to define an objective function and planning constraints
 __So that__ I can run a SosModel to see what happens
 
+__As a__ modeller
+__I want__ use a multi-objective evolutionary algorithm
+__So that__ I can to explore trade-offs between different portfolios of investments
+
 __As a__ developer
 __I want__ to view a log of optimisation interations
 __So that__ I can debug my optimisation algorithm
@@ -104,14 +104,6 @@ __So that__ I can debug my optimisation algorithm
 __As a__ modeller
 __I want__ to configure a decision manager with different algorithms
 __So that__ I can explore the decision space of a system-of-systems model
-
-__As a__ decision manager
-__I want__ to see a list of available interventions
-__So that__ I can pick one or more
-
-__As a__ decision manager
-__I want__ to run a SosModel in an iteration
-__So that__ I can see the effect of my choice of interventions
 
 __As a__ modeller
 __I want__ to specify the spatial constraints on interventions
@@ -121,5 +113,22 @@ __As a__ modeller
 __I want__ to model maximum build rates of technologies
 __So that__ I can include realistic representation of the UK's human capacity to build out infrastructure
 
+__As a__ decision manager
+__I want__ to see a list of available interventions
+__So that__ I can pick one or more to make up into a decision
 
+__As a__ decision manager
+__I want__ to run a SosModel in a decision iteration
+__So that__ I can see the effect of my choice of interventions
 
+__As a__ decision manager
+__I want__ access model results for previous decision iteration
+__So that__ I can choose the best next action to test
+
+__As a__ decision manager
+__I want__ to collate historical interventions and new actions
+__So that__ I can determine the current post-decision state of the system
+
+__As a__ decision manager
+__I want__ to specify different iteration/timestep permutations to run the SosModel
+__So that__ I can implement different algorithms to make decisions
