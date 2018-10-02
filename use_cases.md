@@ -166,7 +166,10 @@ He then creates two narrative variants titled "high tech" and "low tech". Freddy
 now fills in values for the parameters he wishes to override.
 
 Freddy can now define and run modelruns that include either his "high tech" or 
-"low tech" narratives.
+"low tech" narratives. The assumptions included in these narratives pass through
+to each of the simulation models within the system-of-system model at run time.
+The narratives provide a handy mechanism that enable Freddy to organise his
+analysis of the system-of-systems model of energy and digital communications.
 
 ### User Narrative: Composing a Narrative for a SosModel with global parameters
 
