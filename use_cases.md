@@ -134,25 +134,28 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 
 ## Narratives
 
-Narratives hold an organised central collection of visible model assumptions which 
-override the default values for model parameters.  (Note that the only difference
+Narratives provide a mechanism that allows users access to individual 
+model parameters across a system-of-systems model in an organised manner.
+Narratives are held centrally and make visible the key model assumptions which 
+can override the default values for model parameters. (Note that the only difference
 of model *parameters* from model *inputs* is that the data are provided by a user, and
 not by another model via a dependency).
 
-Narratives provide a mechanism that allows users access to individual 
-model parameters across a system-of-systems model in an organised manner.
-
 By defining a new narrative variant, users can define one or more narrative policies
-that override the default values of the model parameters.  These data are stored
+that override the default values of the model parameters. These data are stored
 in a sparse manner, where only those entries that are present override the defaults.
 
-### User Narrative
+Within a modelrun, where multiple narratives contain the same parameters,
+narratives are **ordered** into a hierarchy by the user to indicate which assumptions
+should take precedence.
+
+### User Narrative: Composing a Narrative for a SosModel
 
 Freddy is conducting a system of systems analysis of energy and digital communications sectors.
 He has already configured two models of energy and digital systems and has defined a number of
 model parameters for each of the models.
 
-Freddy wants to explore possible futures using these coupled models under high 
+Freddy wants to explore possible futures using these coupled models under high
 and low technological change in these sectors. He creates a 'technological change'
 narrative for his system-of-system model called 'SimEnergyDigital'. The narrative
 form shows the available parameters from each of the energy and digital comms models,
@@ -164,6 +167,19 @@ now fills in values for the parameters he wishes to override.
 
 Freddy can now define and run modelruns that include either his "high tech" or 
 "low tech" narratives.
+
+### User Narrative: Composing a Narrative for a SosModel with global parameters
+
+Freddy has now extended both his energy and digital models to include financial 
+reporting. The models both require a `discount rate` parameter to be defined,
+and this should only be defined once at the SosModel level.
+
+Freddy navigates to his SosModel and clicks clicks "Add New Global Parameter".
+He is greeted with the same "Add Parameter" form seen on the Sector Model page, 
+so fills in the name "discount rate" and other metadata, attaching the data file.
+
+Now, instead of attaching a file to his narrative variant definition, he can choose
+the global parameter defined within his SosModel.
 
 ### Use Case 5: Compose Narrative
 
