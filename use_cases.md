@@ -8,9 +8,9 @@ See - [Actors](./actors#actors) for a list of actors
   - [Run Analysis](./use_cases#run)
   - [Setup Data](./use_cases#data)
 - Input data
-  - [Scenarios and Scenario Sets](./use_cases#scenarios-and-scenario-sets)
-  - [Narratives and Narrative Sets](./use_cases#narratives-and-narrative-sets)
-  - [Spatio-Temporal Resolution Sets](./use_cases#spatio-temporal-resolution-sets)
+  - [Scenarios](./use_cases#scenarios)
+  - [Narratives](./use_cases#narratives)
+  - [Dimensions](./use_cases#dimensions)
 - Configuring individual and collections of models
   - [Defining Interventions](./use_cases#defining-interventions)
   - [Configuring Models](./use_cases#configuring-models)
@@ -48,12 +48,12 @@ See - [Actors](./actors#actors) for a list of actors
 #### Main Success Scenario:
 1. Actor **Manages Scenario Sets**
 2. Actor **Manages Narrative Sets**
-3. Actor **Manages Spatial Resolution Sets**
-4. Actor **Manages Temporal Resolution Sets**
+3. Actor **Manages Spatial dimensions**
+4. Actor **Manages Temporal dimensions**
 
 [^Top](./use_cases#use-cases)
 
-## Scenarios and Scenario Sets
+## Scenarios
 
 A _Scenario_ is a source of data which is used to manage uncertainties beyond
 the control of a decision maker. For all practical purposes, models treat
@@ -233,28 +233,28 @@ Freddy can now define and run modelruns that include either his "high tech" or
 
 [^Top](./use_cases#use-cases)
 
-## Spatio-Temporal Resolution Sets
+## Dimensions
 
-### Use Case 8: Manage Resolution Sets
+### Use Case 8: Manage dimensions
 
 #### Primary Actor: Modeller
 #### Main Success Scenario:
-1. «system» displays list of resolution sets
-2. Actor creates new resolution definition
+1. «system» displays list of dimensions
+2. Actor creates new dimension
 3. Actor enters unique name, selects type (temporal or spatial) and enters path
    to the data file
-4. «system» validates and writes resolution definition to «database»
+4. «system» validates and writes dimension to «database»
 
 #### Alternative Flows:
-2 a.  Edit existing resolution definition
+2 a.  Edit existing dimension
 
-  1. Actor selects existing resolution definition
+  1. Actor selects existing dimension
   2. Actor edits attributes
   3. «system» validates and writes changes to «database»
 
-2 b.  Delete existing resolution definition
+2 b.  Delete existing dimension
 
-  1. Actor selects existing resolution definition
+  1. Actor selects existing dimension
   2. «system» confirms deletion action
   3. «system» writes changes to «database»
 
@@ -326,7 +326,7 @@ to constraints on water abstractions during drought events. Harpreet has
 written a wrapper for her model executable using the `smif.SectorModel` class
 and identified one key input to the model (`electricity_demand`) and
 two key outputs (`water_demand`, `unmet_demand`).
-Harpreet also writes a spatial and a temporal resolution definition file
+Harpreet also writes a spatial and a temporal dimension file
 which apply to all inputs and outputs.
 
 Harpreet logs onto the «system» and navigates to her project. She chooses to
