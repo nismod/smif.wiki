@@ -76,7 +76,7 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 2. «system» displays list of existing Scenario Sets
 3. Actor creates a new scenario set and gives it a unique name and description
 4. Actor **manages scenarios**
-5. «system» writes changes to «database»
+5. «system» writes changes to «store»
 
 #### Alternative Flows:
 3 a. Actor edits an existing Scenario Set
@@ -84,14 +84,14 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
   1. Actor selects existing scenario from the list
   2. Actor amends attributes
   3. Actor save changes
-  4. «system» write changes to database
+  4. «system» write changes to store
 
 3 b. Actor deletes an existing Scenario Set
 
   1. Actor clicks delete button on existing scenario set from the list
   2. «system» asks for a confirmation
   3. Actor confirms delete
-  4. «system» write changes to database
+  4. «system» write changes to store
 
 ### Use Case 4: Manage Scenarios
 #### Actor: Modeller
@@ -103,7 +103,7 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 5. Actor selects a flat file containing value, locational and time data
 6. Actor selects relevant metadata including appropriate spatial and temporal
    resolutions
-7. «system» reads in data and writes to «database»
+7. «system» reads in data and writes to «store»
 
 #### Alternative Flows:
 2 a. Actor edits an existing scenario
@@ -111,7 +111,7 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
   1. Actor selects existing scenario from the list
   2. Actor amends attributes
   3. Actor save changes
-  4. «system» write changes to database
+  4. «system» write changes to store
 
 2 b. Actor deletes an existing scenario
 
@@ -119,7 +119,7 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
   2. «system» asks for a confirmation
   3. Actor confirms delete
   4. Actor saves scenario set
-  4. «system» write changes to database
+  4. «system» write changes to store
 
 3 b. Actor removes a facet from a Scenario
 
@@ -128,7 +128,7 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
   3. Actor confirms delete
   4. «system» removes faces from all scenarios within the set
   5. Actor save changes to scenario set
-  6. «system» write changes to database
+  6. «system» write changes to store
 
 [^Top](./use_cases#use-cases)
 
@@ -177,59 +177,50 @@ Freddy can now define and run modelruns that include either his "high tech" or
 5. Actor adds one or more parameters from the parameter list to narrative
 6. Actor adds one or more variants ('high tech', 'low tech')
 7. Actor links to data file for each of the parameters for each of the variants
+8. «system» writes changes to «store»
 
-
-### Use Case 5: Manage Narratives
-#### Actor: Data Guru
-#### Main Success Scenario:
-1. Actor navigates to the data management page
-2. «system» displays list of existing Narratives ('Governance', 'Technology')
-3. Actor creates a new Narrative and gives it a unique name and description
-   (e.g. 'Technology')
-4. Actor **Manage Narrative Files**
-5. «system» writes changes to «database»
 #### Alternative Flows:
-3 a. Actor edits an existing Narrative Set
+3 a. Actor edits an existing Narrative
 
-  1. Actor selects existing Narrative Set from the list
+  1. Actor selects existing Narrative from the list
   2. Actor amends attributes
   3. Actor save changes
-  4. «system» write changes to database
+  4. «system» write changes to «store»
 
-3 b. Actor deletes an existing Narrative Set
+3 b. Actor deletes an existing Narrative
 
-  1. Actor selects existing Narrative Set from the list
+  1. Actor selects existing Narrative from the list
   2. «system» requests delete confirmation
-  4. «system» write changes to database
+  4. «system» write changes to «store»
 
-### Use Case 6: Manage Narratives
+### Use Case 6: Manage Narrative Variants
 #### Actor: Modeller
 #### Main Success Scenario:
-1. «system» displays list of existing narratives
-2. Actor creates a new narrative
+1. «system» displays list of existing narrative variants
+2. Actor creates a new narrative variant
 3. Actor **Configure Narrative Files**
-4. «system» writes to «database»
-#### Alternative Flows:
-3 a. Actor edits an existing narrative
+4. «system» writes to «store»
 
-  1. Actor selects existing narrative from the list
+#### Alternative Flows:
+2 a. Actor edits an existing narrative variant
+
+  1. Actor selects existing narrative variant from the list
   2. Actor amends attributes
   3. Actor save changes
-  4. «system» write changes to database
+  4. «system» write changes to «store»
 
-3 b. Actor deletes an existing narrative
+2 b. Actor deletes an existing narrative variant
 
-  1. Actor selects existing narrative from the list
+  1. Actor selects existing narrative variant from the list
   2. «system» requests confirmation
-  4. «system» write changes to database
+  4. «system» write changes to «store»
 
 ### Use Case 7: Configure Narrative Files
 #### Actor: Modeller
 #### Main Success Scenario:
   1. «system» displays existing narrative files
   2. Actor creates a new narrative file
-  3. Actor enters names and new values for parameters, intervention attributes,
-     and strategies by model name
+  3. Actor enters new values for parameters
 
 [^Top](./use_cases#use-cases)
 
@@ -243,20 +234,20 @@ Freddy can now define and run modelruns that include either his "high tech" or
 2. Actor creates new dimension
 3. Actor enters unique name, selects type (temporal or spatial) and enters path
    to the data file
-4. «system» validates and writes dimension to «database»
+4. «system» validates and writes dimension to «store»
 
 #### Alternative Flows:
 2 a.  Edit existing dimension
 
   1. Actor selects existing dimension
   2. Actor edits attributes
-  3. «system» validates and writes changes to «database»
+  3. «system» validates and writes changes to «store»
 
 2 b.  Delete existing dimension
 
   1. Actor selects existing dimension
   2. «system» confirms deletion action
-  3. «system» writes changes to «database»
+  3. «system» writes changes to «store»
 
 [^Top](./use_cases#use-cases)
 
@@ -283,7 +274,7 @@ framework.
 4. Actor adds new interventions with required attributes, suggested attributes
    and/or custom attributes
 5. Actor saves intervention
-5. «system» saves intervention to the «database»
+5. «system» saves intervention to the «store»
 
 #### Alternative Flows:
 3  a. Import interventions from a yaml file
@@ -297,15 +288,15 @@ Dialogue box closes.
 3 b. Edit an existing intervention
 
 1. Actor selects the intervention to edit
-2. «system» retrieves intervention from database
+2. «system» retrieves intervention from store
 3. Actor makes changes
-4. «system» writes changes to «database»
+4. «system» writes changes to «store»
 
 3 c. Delete an existing intervention
 
 1. Actor selects the intervention to delete
 2. «system» requests confirmation
-4. «system» writes changes to «database»
+4. «system» writes changes to «store»
 
 #### Extentions:
 3  a. One or more interventions already exist in list
@@ -373,7 +364,7 @@ the model)
 7. Actor **Manages Interventions**
 7. Actor **Manages Parameter Configurations**
 7. Actor saves simulation model configuration
-8. «system» saves configuration to «database»
+8. «system» saves configuration to «store»
 9. «system» returns focus to scetor model list page now displaying
 added sector model configuration
 #### Alternative Flows:
@@ -381,11 +372,11 @@ added sector model configuration
 
   1. Actor views the list of model configurations
   2. Actor selects model configuration to edit
-  3. «system» requests configuration data from «database»
+  3. «system» requests configuration data from «store»
   4. "Edit model configuration" form is displayed with entries for various
   attributes.
   5. Actor edits the entries and saves changes
-  6. «system» saves changes to «database»
+  6. «system» saves changes to «store»
 
 3 b. Delete an existing simulation model configuration
 
@@ -393,7 +384,7 @@ added sector model configuration
   2. Actor selects model configuration to delete
   3. «system» requests confirmation of deletion
   4. Actor confirms deletion
-  5. «system» saves changes to «database»
+  5. «system» saves changes to «store»
 
 5 a. «system» cannot import model wrapper (compile error)
 
@@ -405,7 +396,7 @@ added sector model configuration
 
 1. «system» displays message saying that there are no existing configurations
 
-8  a. Database connection error
+8  a. store connection error
 
 1. Resolve connection problems
 
@@ -624,20 +615,20 @@ year,end-use,sector,technology,value
 2. Actor creates new parameter configuration with a unique
 (to the simulation model) name, plus attributes including description,
 default value, range, suggested range, dimension, type (float, int, bool),
-3. «system» validates changes and writes parameter configuration to «database»
+3. «system» validates changes and writes parameter configuration to «store»
 
 #### Alternative Flows:
 2 a.  Edit an existing parameter
 
   1. Actor selects a parameter to edit from the list
   2. Actor amends parameter attributes
-  3. «system» validates changes and writes changes to «database»
+  3. «system» validates changes and writes changes to «store»
 
 2 b.  Delete an existing parameter
 
   1. Actor selects parameter to delete
   2. «system» requests confirmation of deletion
-  3. «system» saves changes to «database»
+  3. «system» saves changes to «store»
 
 #### Extensions:
 1 a. No parameters exist yet
@@ -728,7 +719,7 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 
   1. Raise an error and return to linking of inputs and outputs step
 
-13 Database connection fails and unable to save configuration
+13 store connection fails and unable to save configuration
 
   1. Save configuration locally to text file
 #### Alternative Flows:
@@ -737,14 +728,14 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 1. Actor selects SosModel to edit
 2. «system» retrieves SosModel configuration
 3. Actor edits SosModel configuration and saves changes
-4. «system» writes changes to «database»
+4. «system» writes changes to «store»
 
 3  b. Copy an existing SosModel
 
 1. Actor selects SosModel to copy
 2. «system» duplicates SosModel configuration and requests unique name
 3. Actor enters unique name for new SosModel
-4. «system» writes changes to «database»
+4. «system» writes changes to «store»
 
 3  c. Delete an existing SosModel
 
@@ -752,7 +743,7 @@ Chris saves the SosModel configuration and goes for a cup of tea.
 2. Actor selects SosModel to delete
 3. «system» requests confirmation of deletion
 4. Actor confirms deletion
-5. «system» saves changes to «database»
+5. «system» saves changes to «store»
 
 
 [^Top](./use_cases#use-cases)
@@ -797,7 +788,7 @@ duplicated, edited and rerun.
 #### Trigger:
 Actor chooses to create a new model run
 #### Primary Actor: Modeller
-#### Supporting Actors: Database
+#### Supporting Actors: store
 #### Main Success Scenario:
 1. Actor navigates to the model run screen
 2. «system» displays a list of model runs
@@ -808,11 +799,11 @@ Actor chooses to create a new model run
 4. For all inputs to the SosModel which do not match to a data source
    (either an external data source or another model output), «system» displays
    a warning
-6. For each NarrativeSet, Actor chooses a Narrative
-6. For each ScenarioSet, Actor choose a Scenario
+6. For each Narrative, Actor chooses a Variant
+6. For each Scenario, Actor choose a Variant
 5. For each model input: Actor **provides data for model input**
 6. Actor saves the model run configuration
-7. «system» saves new configuration to the «database»
+7. «system» saves new configuration to the «store»
 8. «system» adds displays configuration name and summary metadata in the
    Model Run list
 #### Extensions
@@ -869,7 +860,7 @@ submitted to the job queue
 
 ### Use Case 6: :black_large_square: Perform Concurrent Model Run :ocean:
 #### Primary Actor: Modeller
-#### Supporting Actors: Database
+#### Supporting Actors: store
 #### Main Success Scenario:
 1. Actor selects a model run
 2. Actor submits run for simulation
@@ -877,7 +868,7 @@ submitted to the job queue
 4. «system» notifies Actor that model run has been submitted
 5. «system» creates results entry for model run
 6. «system» notifies Actor of successful completion
-7. «system» populates results entry with data from «database»
+7. «system» populates results entry with data from «store»
 #### Extentions:
 3  a.  Model run fails
 3  b.  Model is infeasible (optimisation)
@@ -896,7 +887,7 @@ type (planning/rules/optimisation)
 1. Actor builds SosModel object adding SectorModels and Dependencies
 2. Actor creates instance of ModelRunner and passes SosModel object to ModelRunner
 3. ModelRunner **Run the SosModel** and returns results
-4. «system» saves results to database
+4. «system» saves results to store
 
 ### Use Case: :nut_and_bolt: Run the SosModel :ocean:
 #### Primary Actor: ModelRunner
@@ -964,7 +955,7 @@ ensure at a glance that the model is performing as it should.
 2. «system» displays list of bundles
 3. Actor **Manage bundles**
 4. Actor selects a bundle
-5. «system» retrieves bundle from «database» and displays results comparison
+5. «system» retrieves bundle from «store» and displays results comparison
 #### Extentions:
 4  a. Bundle contains model runs with no results
 
@@ -987,7 +978,7 @@ comparison of one or more model runs.
 3. Actor creates new bundle
 4. «system» displays list of model runs of all statuses
 5. Actor selects one or more model runs to add to bundle
-6. «system» saves bundle to «database»
+6. «system» saves bundle to «store»
 
 #### Use Case 9: View results for a recent model run
 #### Actor: Modeller
@@ -1179,7 +1170,7 @@ simulate command.
 3. For each of the sectors in turn, Actor associates one or more interventions
    from the list populated by the sector models with a timestep from the Model
    Run
-4. «system» writes the data to the «database»
+4. «system» writes the data to the «store»
 #### Extension: No interventions are defined
 1. {as above}
 2. Interface doesn't let Actor create a new planning strategy and displays
