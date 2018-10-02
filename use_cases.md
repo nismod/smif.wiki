@@ -135,7 +135,9 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 ## Narratives
 
 Narratives hold an ordered central collection of visible model assumptions which 
-override the default values for model parameters.
+override the default values for model parameters.  (Note that the only difference
+of model *parameters* from model *inputs* is that the data are provided by a user, and
+not by another model via a dependency).
 
 Narratives provide a mechanism that allows users access to individual 
 model parameters across a system-of-systems model in an organised manner.
