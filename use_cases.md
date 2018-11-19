@@ -579,7 +579,7 @@ may require exhaustive definition, and have a data type.
 
 Examples include::
 
-    technology uptake - the proportion of an enduse within a sector which is 
+    technology uptake - the proportion of an enduse within a sector which is
     serviced by a technology at a year, (the intermediate values are interpolated
     in the model)
 
@@ -589,7 +589,7 @@ Examples include::
 One implementation could be:
 
 An inputs.yaml file::
-```yaml  
+```yaml
 inputs:
   name: technology_uptake
   dimensions:
@@ -913,32 +913,43 @@ type (planning/rules/optimisation)
 #### Primary Actor: ModelRunner
 #### Main Success Scenario:
 1. Actor receives the run order from ModelRun along with SosModel,
-   ModelHorizon, DecisionManager, Scenario and Narrative objects.
-2. For each year in the ModelHorizon:
-3. Actor **requests decisions**
-5. Actor **compiles data** and **pass in parameter data** to SosModel
-   and asks SosModel to initialise itself
-6. Actor passes the decision to the SosModel and runs a simulation
+   ModelHorizon and DecisionManager
+2. While the DecisionManager is not yet satisfied:
+3. Actor **runs decision models**, awaiting decisions
+4. Actor **runs simulation models**, awaiting results
 
-### Use Case: :nut_and_bolt:  Request Decisions :fish:
-
-#### Primary Actor: Model Runner
-#### Supporting Actors: Decision Manager
-### Main Success Scenario:
-1. Actor requests decisions from DecisionManager
-2. ...
-3. DecisionManager returns list of decisions
-
-### Use Case: 🔩 Compile Data :fish:
-
+### Use Case: :nut_and_bolt:  Run Decision Models :fish:
 #### Primary Actor: ModelRunner
-#### Supporting Actors: ParameterList, ScenarioList, SosModel, ScenarioModel
+#### Supporting Actors: DecisionManager
 #### Main Success Scenario:
-1. Actor builds data dictionary from global and model parameter configurations
-2. Actor looks up narrative policy files attached to ModelRun and overrides
-   values in data dictionary with new values
+1. Actor creates a JobGraph of decision models from the DecisionManager
+2. Actor submits JobGraph to JobScheduler
+3. Actor awaits JobGraph completion
 
+### Use Case: :nut_and_bolt:  Run Simulation Models :fish:
+#### Primary Actor: ModelRunner
+#### Supporting Actors: SosModel
+#### Main Success Scenario:
+1. Actor creates a JobGraph of simulation models from the SosModel
+2. Actor submits JobGraph to JobScheduler
+3. Actor awaits JobGraph completion
 
+### Use Case: :nut_and_bolt: Run Model for timestep in context :fish:
+#### Primary Actor: Model
+#### Supporting Actors: JobScheduler
+#### Main Success Scenario
+1. JobScheduler (perhaps interfacing with other systems) eventually triggers 'run' to execute
+   a model, in the context of a given model run (hence scenarios/parameters/other models),
+   timestep and decision iteration, with a given shared store available for input, data and
+   results.
+2. JobScheduler writes contextual information to a context.properties file
+3. JobScheduler starts Model process with environment variable and/or command line argument
+   pointing to context.properties
+4. Model constructs `DataHandle` or uses its own approach to data-access, initialises itself,
+   runs, writes results.
+#### Alternative Scenario
+2. JobScheduler posts context and run-instruction to model server.
+3. Model server instantiates a model run and runs, etc., writes results.
 
 
 [^Top](./use_cases#use-cases)
