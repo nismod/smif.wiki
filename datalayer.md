@@ -165,16 +165,20 @@ write_results(data_array, modelrun_name, model_name, timestep=None, decision_ite
 
 The database is one data store method/option which can be used by smif. The interface, part of the datalayer, provides an access point for the management of the stored data.
 
+## Implimented store
+
+PostgreSQL relational database store for configuration data. Built by option of user locally.
+
 ## Methods
 The interface supports methods for the datalayer for the writing, reading and management of data already in the database. 
 * writing
-* * supportd the writing of new data - should be passed as a dictionary
+  - supportd the writing of new data - should be passed as a dictionary
 * reading
-* * allows reading of data from the database - returned data passed as a dictionary
+  - allows reading of data from the database - returned data passed as a dictionary
 * updating
-* * allows the updating of data already in the database - pass a dictionary with only the data to be updated
-* * * to add/discuss - second option to pass the full object definition including values which are to not change?
+  - allows the updating of data already in the database - pass a dictionary with only the data to be updated
+    - to add/discuss - second option to pass the full object definition including values which are to not change?
 * deleting
-* * delete existing data from the database
+  - delete existing data from the database
 
 
