@@ -134,9 +134,9 @@ Chris has a set of `electricity demand` data for different anticipated usage sce
 
 ## Narratives
 
-Narratives provide a mechanism that allows users access to individual 
+Narratives provide a mechanism that allows users access to individual
 model parameters across a system-of-systems model in an organised manner.
-Narratives are held centrally and make visible the key model assumptions which 
+Narratives are held centrally and make visible the key model assumptions which
 can override the default values for model parameters. (Note that the only difference
 of model *parameters* from model *inputs* is that the data are provided by a user, and
 not by another model via a dependency).
@@ -165,7 +165,7 @@ a behavioural parameter governing the rate of consumer adoption of new technolog
 He then creates two narrative variants titled "high tech" and "low tech". Freddy
 now fills in values for the parameters he wishes to override.
 
-Freddy can now define and run modelruns that include either his "high tech" or 
+Freddy can now define and run modelruns that include either his "high tech" or
 "low tech" narratives. The assumptions included in these narratives pass through
 to each of the simulation models within the system-of-system model at run time.
 The narratives provide a handy mechanism that enable Freddy to organise his
@@ -173,12 +173,12 @@ analysis of the system-of-systems model of energy and digital communications.
 
 ### User Narrative: Composing a Narrative for a SosModel with global parameters
 
-Freddy has now extended both his energy and digital models to include financial 
+Freddy has now extended both his energy and digital models to include financial
 reporting. The models both require a `discount rate` parameter to be defined,
 and this should only be defined once at the SosModel level.
 
 Freddy navigates to his SosModel and clicks clicks "Add New Global Parameter".
-He is greeted with the same "Add Parameter" form seen on the Sector Model page, 
+He is greeted with the same "Add Parameter" form seen on the Sector Model page,
 so fills in the name "discount rate" and other metadata, attaching the data file.
 
 Now, instead of attaching a file to his narrative variant definition, he can choose
@@ -631,8 +631,8 @@ year,end-use,sector,technology,value
 #### Primary Actor: Modeller
 #### Main Success Scenario
 1. «system» displays list of model parameters
-2. Actor creates new parameter configuration with a unique (to the simulation 
-  model) name, plus attributes including description, range, 
+2. Actor creates new parameter configuration with a unique (to the simulation
+  model) name, plus attributes including description, range,
   suggested range, dimension, type (float, int, bool)
 3. Default data is added separately after definition of the parameter metadata
 4. «system» validates changes and writes parameter configuration to «store»
@@ -1030,13 +1030,13 @@ For example, with pre-specified planning, the model state is pre-specified and
 the simulation can run straight through (could be parallelised along years if
 no state is passed from year to year).
 
-With the rule-based approach, decision iterations are required until the rule 
+With the rule-based approach, decision iterations are required until the rule
 thresholds pass successfully. Previous timesteps need to complete before moving
 to the next timestep.
 
 With the MOEA approach, each decision iteration contains an entire pre-specified
-pathway over all timesteps in the model horizon which can be simulated in parallel. 
-Bundles of decision iterations make up a generation, and new generations 
+pathway over all timesteps in the model horizon which can be simulated in parallel.
+Bundles of decision iterations make up a generation, and new generations
 are generated upon completion of each bundle.
 
 ### User Narrative: Pre-Specified Planning
@@ -1048,18 +1048,18 @@ narratives.
 
 Carol begins the model run. The model runner initalises the ModelRun and timesteps
 which builds the SosModel and contained objects.
-The ModelRunner also initialises the DecisionManager, which references 
-the sector-specific planning pipeline as its sole strategy and sets the 
-`decision_iteration` to `0`. 
+The ModelRunner also initialises the DecisionManager, which references
+the sector-specific planning pipeline as its sole strategy and sets the
+`decision_iteration` to `0`.
 The ModelRunner calls the SosModel `simulate` method for the first year contained
 in the `decision_iteration` (note that a decision iteration can hold between `1`
-and `H` planning timesteps, where `H` is the length/cardinality of the set of 
+and `H` planning timesteps, where `H` is the length/cardinality of the set of
 time intervals).
-For each set in the list of ModelSets: 
+For each set in the list of ModelSets:
   for each model in the set:
     the sector model obtains the current state of the system by calling the DecisionManager.get_state() method
-    
-Initial conditions are the list of cumulative interventions that make up the 
+
+Initial conditions are the list of cumulative interventions that make up the
 structure of the infrastructure networks contained within the SectorModel.
 
 Each decision iteration represents one route through the decision space.
@@ -1244,3 +1244,215 @@ Scope:
 Level:
 
 [^Top](./use_cases#use-cases)
+
+
+## Notes and ideas
+
+TODO: process these into use cases as above.
+
+### Design smif-sdk / smif-runner refactor
+
+Labels:
+- smif
+- smif ideas
+
+Motivations:
+- clean separation between coordination and simulation/model-running
+- avoid need to load wrappers into the same python process as smif
+- performance: (eventually) reduce layers of IO
+- distribution/platforms: switch local method call to call subprocess, other job-runner,
+  container/orchestration..
+
+Design ideas:
+- smif SDK essentially implements DataLayer connection/DataHandle creation, could be in
+  multiple languages
+- then building a model to be smif-runnable is a matter of importing a language-specific SDK
+  and defining a CLI entrypoint, and munging from DataArray/list[dict] to model types. That is,
+  smif-SDK has functions that directly read/write to the scratch store, and exposes the
+  DataHandle API to the model at runtime for some simplicity.
+- could avoid a layer of IO e.g. smif reads data from scratch backing store and passes to
+  wrapper, wrapper writes to txt/CSV and starts model subprocess, model subprocess reads
+  txt/CSV again...
+- could look at distributed (in-memory?) object store as backing too - plasma, shm, ... maybe
+  avoiding touching disk and a layer of de/serialization
+
+So smif-runner or job-scheduler calls a series of subprocesses (no python dynamic
+class-loading) or runs a series of containers.
+
+
+### Create sample projects/add to smif sample_project to feature all functionality - collect ideas here
+
+Labels:
+- smif
+- smif ideas
+
+Add the following to a sample project:
+
+- example of a custom dimension. Example project does not currently use any interval
+  definitions, or csv based dimension data, only shapefiles
+- demonstrate data conversion using default DataAdapters
+- demonstrate custom data conversion using user specified DataAdapter
+
+(See comments for more items to add).
+
+
+### Investigate python logging filter objects to reduce logging noise
+
+Labels:
+- errors
+- logging
+- smif
+- smif ideas
+
+At present, all logs get dumped into one stream which is very noisy. It would be good to
+separate the multiple log streams according to the simulation models and integration framework
+(and decisions).
+
+
+### Provide wrapper with loggerHandle
+
+Labels:
+- logging
+- smif
+- smif ideas
+
+Provide modellers with a logger handle that writes out custom log messages for an integrated
+sector model. This helps modellers to debug or analyse their models within a system-of-systems
+without having to scroll through smif system messages.
+
+- One log per modelrun
+- Each modelrun should results in a new empty logfile
+- A tag should show the source of the log message
+
+```
+[energy_demand] Finished run in 23s
+[water_supply] Start run timestep 2020
+```
+
+see also
+- #155516676
+- https://www.pivotaltracker.com/story/show/156306724
+
+
+### Include pre-commit in dev docs/dev requirements
+
+Labels:
+- documentation
+- smif
+- smif ideas
+
+see if `pre-commit install` can be added to setup script
+
+
+### ModelRun configuration holds warm-start meta data
+
+Labels:
+- modelrun
+- smif
+- smif ideas
+
+Add configuration metadata to modelrun results and protect the user from warm-start when the
+config changes (from [PR #153](https://github.com/nismod/smif/pull/153))
+
+Use an MD5 hash of the configuration folder, check on new run, and refuse warm run if the
+configuration has changed.
+
+
+### Protect the user from warm-start when the config changes
+
+Labels:
+- cli
+- integration
+- smif
+- smif ideas
+
+When the modelrun / sector_model / .. configuration changes, results from a previous modelrun
+cannot be used anymore to resume a modelrun using a --warm start.
+
+
+### Warm start from last decision or iteration
+
+Labels:
+- cli
+- integration
+- smif
+- smif ideas
+
+The warm start now resumes the modelrun from the last timestep. Extending this on the last
+modelrun decision or iteration would speed this up even more.
+
+
+### Benchmark text datafile interface
+
+Labels:
+- smif
+- smif ideas
+
+Synthesise a dataset e.g. as might be used by energy demand, benchmark I/O costs of using csv
+and yaml
+
+
+### The GUI and data interface check Types of data
+
+Labels:
+- data_handle
+- gui
+- smif
+- smif ideas
+
+Delegate type checking to the data interface, and handle errors in HTTP/GUI. Some inline
+checking on forms.
+
+
+### Provide a "dashboard" facility which allows modellers to easily specify visualisations to analyse model runs
+
+Labels:
+- smif ideas
+- visualisation
+
+Obtaining quick feedback on the outputs of a model run is useful while conducting individual
+scenario analyses. Modellers may have interests in viewing information focussed on their
+sector, and so the ability to collate a dashboard which provides relevant summaries to the
+modeller is useful.
+
+
+### Add a custom logging level to smif for data level information
+
+Labels:
+- data_handle
+- smif
+- smif ideas
+
+It's useful to log some data-level information (such as adding time intervals), but this
+results in data overload at runtime when using debug level.
+
+We could add a [low debugging
+level](https://docs.python.org/3/library/logging.html#logging-levels) to handle these, or we
+could move most logging to the info level?
+
+
+### Generalise time to decision timesteps and simulation intervals, with intervals contained within each timestep.
+
+Labels:
+- fundamentals
+- smif
+- smif ideas
+
+We can implement a more general treatment of time within *smif* where the timesteps used for
+decision making can be a super-set of the intervals over which the system is simulated. This
+would allow a move towards lock-step type use of *smif* where models increment over smaller
+intervals of time rather than the simulation of entire years before information is exchanged.
+
+
+### The framework should facilitate meta-studies of the models, such as global sensitivity analysis
+
+Labels:
+- smif
+- smif ideas
+
+The framework should facilitate meta-studies (e.g. global sensitivity analysis) of the sector
+models to enable selection of the dependencies for inclusion in the study.  For example, the
+global sensitivity analysis library _SALib_ requires definition of parameter names and ranges
+and produces a sample which can then be used to run a Monte-Carlo type simulation of the model.
+Subsequent analysis of the input sample and results provides a number of useful sensitivity
+metrics.

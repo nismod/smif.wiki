@@ -161,16 +161,16 @@ read_results(modelrun_name, model_name, output_spec, timestep=None, decision_ite
 write_results(data_array, modelrun_name, model_name, timestep=None, decision_iteration=None)
 ```
 
-# Database design and interface
+## Database design and interface
 
 The database is one data store method/option which can be used by smif. The interface, part of the datalayer, provides an access point for the management of the stored data.
 
-## Implimented store
+### Implimented store
 
 PostgreSQL relational database store for configuration data. Built by option of user locally.
 
-## Methods
-The interface supports methods for the datalayer for the writing, reading and management of data already in the database. 
+### Methods
+The interface supports methods for the datalayer for the writing, reading and management of data already in the database.
 * writing
   - supportd the writing of new data - should be passed as a dictionary
 * reading
@@ -182,3 +182,78 @@ The interface supports methods for the datalayer for the writing, reading and ma
   - delete existing data from the database
 
 
+
+## Stories
+
+### Decide how to get initial values for between-timestep data
+
+Labels:
+- data-layer
+- smif
+
+Notes from github: https://github.com/nismod/smif/pull/276#pullrequestreview-182210297
+
+There is some code in the data_handle.get_data() method (_resolve_dependency) which seems to do
+something similar. Is it worth removing that, and ensuring that users explicitly define which
+data source to use in base timesteps and future timesteps, or do we want it to be resolved
+automatically in the data_handle?
+
+...
+
+The code in data_handle decides which source to pull from - scenario or previous model result -
+depending on whether we're in the base year. I think this is okay - it avoids having two
+differently-named inputs, one of which is only provided with data in the base year, the other
+only in non-base years.
+
+I thought it was more ambiguous how best to handle a request for data from a timestep previous
+to the base timestep - always base_timestep - 1? base_timestep - inferred_timestep_stride? just
+base_timestep?
+
+
+### Move setup functionality into Store implementations
+
+Labels:
+- data-layer
+- smif
+
+    Add "initialize" method to Store to setup an empty store
+
+- A store should be responsible for setting up itself
+- a DataFileInterface should set up the folder structure it requires
+- a DatabaseInterface should set up the tables and connection it needs
+
+
+### Remove references to file locations from config store
+
+Labels:
+- data-layer
+- smif
+
+    `DataStore` should be responsible for knowing where its files are, `ConfigStore` shouldn't
+    care about data locations.
+
+- should simplify `Store` implementation
+- suggest compound key lookup e.g. `(a,b,c,d): file.ext` could be stored in YAML at root of
+  data file folder
+
+
+### Store to return objects from config calls
+
+Labels:
+- data-layer
+- smif
+
+Ensure validation takes place at the `Store` layer
+
+
+### Test available_results implementations
+
+Labels:
+- data-layer
+- smif
+
+Currently skipping `TestWarmStart` in `test_data_store_csv.py` as the implementation has
+changed - warm start is implemented in `Store`, `DataStore` implementations should only be
+concerned with reporting `available_results`
+
+(line 329 onwards)
