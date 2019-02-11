@@ -1250,6 +1250,30 @@ Level:
 
 TODO: process these into use cases as above.
 
+### Design running multiple scenario variants in a model run (variability)
+
+Labels:
+- smif
+
+Main objective is to support consistent analysis of variability:
+- e.g. weather data with 100 realisations for a climate scenario, drives energy demand,
+  generation, and hydrology hence water supply
+
+Currently can imagine 100 model runs created by script - does the job.
+
+Imaginative hack - a fake decision module that iterates over scenario realisations instead
+of/as well as making decisions.
+
+Can we do better? Single model run with realisations as a dimension in the scenario/s,
+'explode' sos model graph to include 100 copies of each model (in the case where each model is
+ignorant of the 'realisations' dimension going on around it).
+
+Maybe just a presentational thing in the GUI - group model runs, assert that all attributes are
+identical except for varying along realisation.
+
+Other motivations to group model runs: strategy/scenario exploration, sensitivity analysis,
+parameter sweeps...
+
 ### Design smif-sdk / smif-runner refactor
 
 Labels:
